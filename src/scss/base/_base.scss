@@ -1,0 +1,137 @@
+@use '../abstracts/mixins' as *;
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { height: 100%; -webkit-text-size-adjust: 100%; }
+
+// Lenis smooth scroll
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  min-height: 100%;
+  margin: 0;
+  background-color: var(--c-black);
+  color: var(--c-n100);
+  font-family: var(--font-sans);
+  font-size: var(--text-regular);
+  line-height: 1.2;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6, p { margin: 0; }
+h1 { font-weight: 400; }
+h2 { font-family: var(--font-sans); font-size: var(--h2); line-height: 1.2; font-weight: 400; }
+h3 { font-weight: 400; line-height: 1; }   // Webflow base heading styles
+
+a {
+  color: var(--c-white);
+  transition: color .25s;
+}
+
+img { max-width: 100%; vertical-align: middle; display: inline-block; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+ul { list-style: none; }
+
+::selection { background-color: var(--c-accent); color: var(--c-on-accent); }
+
+*[tabindex]:focus-visible { outline: .125rem solid #4d65ff; outline-offset: .125rem; }
+
+// Layout helpers kept from the live class names
+.page-wrapper { position: relative; }
+// Hidden until webfonts are ready to avoid a font swap flash (only when JS runs)
+.js .page-wrapper:not(.is-ready) { opacity: 0; }
+.main-wrapper { background-color: var(--c-black); overflow: clip; }
+
+.container-large {
+  width: 100%;
+  max-width: var(--container-large);
+  margin-inline: auto;
+
+  &.is-relative { position: relative; }
+}
+
+.padding-global { padding-inline: var(--global-padding); }
+
+.text-size-small { font-size: var(--text-small); }
+.text-size-medium { font-size: var(--text-medium); }
+.text-weight-medium { font-weight: 500; }
+.text-color-primary { color: var(--c-n100); }
+.text-color-tertiary { color: var(--c-n500); }
+
+.text-size-large { font-size: var(--text-large); }
+.text-size-xlarge { font-size: var(--text-xlarge); }
+.heading-style-h5 {
+  font-family: var(--font-sans);
+  font-size: var(--h5);
+  line-height: 1;
+  font-weight: 500;
+}
+.max-width-80 {
+  width: 100%;
+  max-width: 80%;
+
+  @include below('md') { max-width: 100%; }
+}
+
+// Vertical spacers (Webflow "large" / "small" variants)
+.vertical-spacer {
+  width: 100%;
+  &.is-large { padding-top: var(--space-large); }
+  &.is-medium { padding-top: var(--space-medium); }
+  &.is-small { padding-top: var(--space-small); }
+  &.custom-3 { padding-top: .25rem; @include below('md') { padding-top: 2px; } }
+  &.is-4px { padding-top: 4px; }
+}
+
+// Responsive type + spacing scale (Webflow variables per breakpoint)
+:root {
+  --h5: 3rem;
+  --text-large: 1.25rem;
+  --text-xlarge: 1.5rem;
+  --h2: 4.5rem;
+  --space-large: 100px;
+  --space-medium: 80px;
+  --space-small: 62px;
+}
+
+@include below('md') {
+  :root {
+    --global-padding: 1.5rem;
+    --h5: 2.375rem;
+    --text-large: 1.5rem;
+    --text-xlarge: 1.625rem;
+    --h2: 3.875rem;
+    --space-large: 80px;
+    --space-medium: 62px;
+    --space-small: 40px;
+  }
+}
+@include below('sm') {
+  :root {
+    --global-padding: 1.125rem;
+    --h5: 2rem;
+    --text-large: 1.25rem;
+    --text-xlarge: 1.375rem;
+    --h2: 3.125rem;
+    --space-large: 62px;
+    --space-medium: 40px;
+    --space-small: 32px;
+  }
+}
+@include below('xs') {
+  :root { --global-padding: 1rem; }
+}

@@ -1,0 +1,280 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+// CTA + footer share one sticky track. Background, logo colour and the reveals
+// are animated by js/modules/footer.js; these are the start states.
+.section_cta-2 {
+  overflow: clip;
+  background-color: var(--c-accent);
+}
+
+.cta-sticky { position: relative; min-height: 300svh; }
+.cta-track { position: sticky; top: 0; }
+
+// ---------- big background logo ----------
+.footer_logo-wrap-2 {
+  position: absolute;
+  z-index: 0;
+  width: 100%;
+  margin-inline: auto;
+  padding-top: 3.75rem;
+  color: var(--c-n900);
+
+  &.is-above { z-index: 11; opacity: 0; }
+  @include below('md') { pointer-events: none; }
+  @include below('xs') { padding-top: 2.5rem; }
+}
+
+// ---------- CTA ----------
+.cta-component-2 {
+  position: relative;
+  z-index: 9;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: center;
+  gap: 1rem;
+  min-height: 100svh;
+
+  @include below('md') {
+    display: flex;
+    flex-flow: column;
+    justify-content: space-between;
+    align-items: stretch;
+    padding-block: 2.5rem;
+  }
+  @include below('sm') { flex-flow: wrap; }
+}
+
+.cta-content-2 {
+  position: relative;
+  z-index: 10;
+  grid-area: 1 / 2 / 2 / 6;
+  display: flex;
+  flex-flow: column;
+  align-items: stretch;
+  row-gap: 2rem;
+  color: var(--c-on-accent);
+
+  @include below('md') { grid-column: 1 / 6; }
+  @include below('xs') { justify-content: flex-start; }
+}
+
+.cta-content-text { display: flex; flex-flow: column; gap: 1rem; }
+
+.button-group {
+  display: flex;
+  flex-flow: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1rem;
+}
+
+// dark button for the purple CTA
+.button-066.is-tertiary {
+  color: var(--c-white);
+
+  .button-066__bg { border-color: var(--c-text-alt); background-color: var(--c-text-alt); }
+  &:hover { color: var(--c-white); }
+}
+
+.cta-image_wrapper-2 {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  grid-area: 1 / 6 / 2 / 12;
+  align-self: stretch;
+
+  &.is-custom {
+    display: grid;
+    grid-template: auto auto / 1fr 1fr;
+    gap: 16px;
+    margin-left: 3rem;
+  }
+
+  @include below('md') {
+    flex-flow: column;
+    justify-content: flex-end;
+    align-items: stretch;
+    aspect-ratio: 410 / 364;
+    width: 90%;
+    height: 100%;
+    margin-inline: auto;
+  }
+  @include below('xs') {
+    aspect-ratio: 410 / 494;
+    width: 100%;
+    &.is-custom { top: 5rem; margin-left: 0; }
+  }
+}
+
+.video-wrapper-2 {
+  position: absolute;
+  inset: auto auto auto 0;
+  width: 100%;
+  max-width: 91rem;
+
+  @include below('md') { max-width: none; padding-bottom: 5rem; }
+  @include below('xs') { padding-bottom: 6rem; }
+}
+
+.bg-video-2 {
+  z-index: 2;
+  width: 100%;
+  max-width: 40rem;
+
+  @include below('md') { max-width: none; }
+}
+
+.video-transparent { width: 100%; }
+
+// ---------- footer ----------
+.footer_comp-2 {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-flow: column;
+  justify-content: space-between;
+  align-items: stretch;
+  height: 100svh;
+  padding: 8.5rem 0 2rem;
+
+  @include below('md') { z-index: 1; height: auto; }
+  @include below('xs') { z-index: 50; padding-top: 11.5rem; }
+}
+
+.footer_top-wrap-2 {
+  position: relative;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  @include below('md') { flex-flow: column; gap: 1rem; }
+}
+
+.footer_bottom-wrap-2 {
+  position: relative;
+  z-index: 50;
+  display: flex;
+  flex-flow: column;
+  gap: 1.75rem;
+}
+
+// hidden until the reveal plays
+.footer_certificate-wrap,
+.footer_links-wrapper,
+.footer_legal-wrap { opacity: 0; }
+
+.footer_certificate-wrap { display: flex; justify-content: flex-start; align-items: center; gap: .5rem; }
+.footer_certificate { aspect-ratio: 1; width: 4.8125rem; @include below('xs') { width: 3.5625rem; } }
+.footer_badge, .footer_badge-text { width: 100%; height: 100%; }
+.footer_certificate-text { flex: none; width: 6.5rem; height: 1.9375rem; }
+
+.footer_links-wrapper {
+  display: flex;
+  gap: 2.625rem;
+
+  @include below('xs') { flex-flow: wrap; gap: 1.2rem; }
+}
+
+.footer_link-group {
+  display: flex;
+  flex-flow: column;
+
+  @include below('xs') {
+    padding: .875rem 1rem;
+    border: 1px solid #ccc;
+    border-style: solid none none solid;
+
+    &.is-right-border-1 { padding-top: 0; padding-left: 0; border-style: none; }
+  }
+}
+
+.footer_group-title {
+  flex: none;
+  margin-bottom: 1rem;
+  color: #939393;
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.footer_link-list,
+.footer_link-item {
+  display: flex;
+  flex-flow: column;
+  margin: 0;
+  padding: 0;
+}
+.footer_link-list { gap: .625rem; }
+.footer_link-item { align-items: flex-start; gap: 1rem; }
+
+.footer_link {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: .2rem;
+  text-decoration: none;
+
+  &:hover .nav-line { width: 100%; }
+}
+
+.text-size-regular { font-size: var(--text-regular); }
+
+.footer_legal-wrap {
+  display: flex;
+  justify-content: space-between;
+
+  @include below('xs') { flex-flow: column; gap: .5rem; }
+}
+
+.footer_legal {
+  color: var(--c-n100);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+// grid drawing behind everything
+.cta-2_lines-bg-wrap {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 100%;
+  background: url('#{$cdn}6a58cbffd2a4e7bcf494e708_14a2612375822dc771ef8284ab991c23_footer-grid-bg.svg') no-repeat;
+  background-size: cover;
+  transform: translateX(-50%);
+
+  @include below('xs') { max-height: 31.25rem; margin-top: 18.75rem; background-position: 50%; }
+}
+
+// TCR coins: embossed stone discs matching the live badge look
+.footer_coin {
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ece7dc 0%, #d6cfc1 55%, #b9b1a1 100%);
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .35), inset 0 0 0 5px rgba(0, 0, 0, .08), 0 2px 6px rgba(0, 0, 0, .4);
+  color: #a39a88;
+  font-family: var(--font-sans);
+  font-size: .5rem;
+  line-height: 1.1;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .7), 0 -1px 0 rgba(0, 0, 0, .15);
+
+  .is-big { font-size: .875rem; font-weight: 500; letter-spacing: 0; margin-bottom: .1rem; }
+  @include below('xs') { font-size: .375rem; .is-big { font-size: .625rem; } }
+}
+
+.footer_certificate-text:has(.footer_badge-copy) { width: auto; height: auto; margin-left: .75rem; text-decoration: none; }
+.footer_badge-copy { display: flex; flex-flow: column; color: var(--c-n100); font-size: .875rem; font-weight: 500; line-height: 1.25; }

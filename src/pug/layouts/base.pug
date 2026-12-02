@@ -1,0 +1,18 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title The Code Registry | Code Intelligence & Governance
+    meta(name="description" content="The Code Registry is a non-LLM, deterministic code intelligence and governance platform to verify, validate, value and remediate your code.")
+    link(rel="preconnect" href="https://cdn.prod.website-files.com" crossorigin)
+    link(rel="preload" href="/assets/fonts/tt-interphases-pro-regular.woff2" as="font" type="font/woff2" crossorigin)
+    link(rel="preload" href="/assets/fonts/tt-interphases-pro-medium.woff2" as="font" type="font/woff2" crossorigin)
+    link(rel="icon" href="https://thecoderegistry.com/wp-content/uploads/2026/04/Image-67.png")
+    //- Render-blocking stylesheet so nothing paints unstyled on reload
+    link(rel="stylesheet" href="/scss/main.scss")
+    script document.documentElement.classList.add('js')
+    script(type="module" src="/js/main.js")
+  body
+    .page-wrapper
+      block content

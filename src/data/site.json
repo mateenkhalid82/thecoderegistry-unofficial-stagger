@@ -1,0 +1,446 @@
+{
+  "cdn": "https://cdn.prod.website-files.com/6a3e64ff64a92f2281e8e82a/",
+  "nav": {
+    "useCases": {
+      "tags": [
+        {
+          "order": 1,
+          "color": "yellow",
+          "label": "For leaders"
+        },
+        {
+          "order": 4,
+          "color": "red",
+          "label": "For advisors"
+        },
+        {
+          "order": 7,
+          "color": "green",
+          "label": "For partners"
+        }
+      ],
+      "links": [
+        {
+          "order": 2,
+          "icon": "shield",
+          "href": "https://thecoderegistry.com/non-technical-founders-and-ceos/",
+          "title": "Founders & CEOs",
+          "text": "An independent, plain-English view of code quality and risk."
+        },
+        {
+          "order": 3,
+          "icon": "code",
+          "href": "https://thecoderegistry.com/cfos-ctos/",
+          "title": "CFOs & CTOs",
+          "text": "Audit outsourced work and track code health over time."
+        },
+        {
+          "order": 5,
+          "icon": "frame",
+          "href": "https://thecoderegistry.com/systems-integrators-consulting-firms/",
+          "title": "Systems Integrators",
+          "text": "Audit client code and prove transformation impact."
+        },
+        {
+          "order": 6,
+          "icon": "link",
+          "href": "https://thecoderegistry.com/software-due-diligence/",
+          "title": "Software Due Diligence",
+          "text": "Fast, objective code insight for M&A and investment."
+        },
+        {
+          "order": 8,
+          "icon": "cube",
+          "href": "https://thecoderegistry.com/ambassador-program/",
+          "title": "Ambassador Program",
+          "text": "Refer clients and partner with The Code Registry."
+        }
+      ]
+    },
+    "company": [
+      {
+        "href": "https://thecoderegistry.com/team/",
+        "title": "About Us"
+      },
+      {
+        "href": "https://thecoderegistry.com/articles/",
+        "title": "Articles"
+      },
+      {
+        "href": "https://thecoderegistry.com/affiliate-partner-program/",
+        "title": "Affiliate Programme"
+      }
+    ]
+  },
+  "hero": {
+    "left": "AI Can’t Check ",
+    "right": "AI Code.",
+    "desc": "The only non-LLM, deterministic platform to verify, validate, value and remediate your code."
+  },
+  "stats": [
+    {
+      "to": 3,
+      "suffix": "B+",
+      "label": "lines of code analysed across industries"
+    },
+    {
+      "to": 672,
+      "suffix": "K+",
+      "label": "security issues and vulnerabilities detected"
+    },
+    {
+      "to": 97,
+      "suffix": "K+",
+      "label": "outdated dependencies identified"
+    }
+  ],
+  "logos": [
+    {
+      "text": "WaveEngine",
+      "alt": "WaveEngine"
+    },
+    {
+      "text": "SOtechnology",
+      "alt": "SOtechnology"
+    },
+    {
+      "text": "Into Film",
+      "alt": "Into Film"
+    },
+    {
+      "text": "Mission Capitalist Club",
+      "alt": "Mission Capitalist Club"
+    },
+    {
+      "text": "EMG",
+      "alt": "EMG"
+    },
+    {
+      "text": "Valex Consulting",
+      "alt": "Valex Consulting"
+    }
+  ],
+  "statement": {
+    "eyebrow": "WHO IT’S FOR",
+    "title": "Code clarity for CEOs, CTOs, investors and boards",
+    "text": "Your software is one of your most valuable assets. The Code Registry gives you independent evidence of its quality, security and value, in language the whole board understands."
+  },
+  "tabs": [
+    {
+      "label": "Know Your Code",
+      "title": [
+        "Know",
+        "Your",
+        "Code"
+      ],
+      "desc": "See what is in your codebase and where the risk sits: quality, security, technical debt, dependencies and composition.",
+      "mobileDesc": "See what is in your codebase and where the risk sits: quality, security, technical debt, dependencies and composition.",
+      "href": "https://thecoderegistry.com/features/",
+      "plane": "6a5f661950cc19d22212fd0f_aa12e68ac0cab56f317098da0caee08b_01-tab.webp",
+      "image": "6a4ba7d374be7e2d6d2e63ee_eed11584d0fb81f03258a156f36e6440_01-tab",
+      "imageW": 948,
+      "alt": "Classical statue of a woman holding a large yellow USB-C cable as a staff."
+    },
+    {
+      "label": "Verify Your Code",
+      "title": [
+        "Verify",
+        "Your",
+        "Code"
+      ],
+      "desc": "Move from assumption to evidence with independent scoring, health checks and a verification badge.",
+      "mobileDesc": "Move from assumption to evidence with independent scoring, health checks and a verification badge.",
+      "href": "https://thecoderegistry.com/features/",
+      "plane": "6a5f66185c7ffd1ddc5e3077_5cc17d013b9a43ebbf81b8ad51b003e4_02-tab.webp",
+      "image": "6a4ba7d373435a33a7dab8d0_14cd8dd716b5b4fbce73aad9f4d33916_02-tab",
+      "imageW": 948,
+      "alt": "Ancient marble statue holding a modern yellow barcode scanner with a focused expression."
+    },
+    {
+      "label": "Fix Your Code",
+      "title": [
+        "Fix",
+        "Your",
+        "Code"
+      ],
+      "desc": "Scan large, multi-repo codebases fast, monitor continuously, and get a remediation quote from our team.",
+      "mobileDesc": "Scan large, multi-repo codebases fast, monitor continuously, and get a remediation quote from our team.",
+      "href": "https://thecoderegistry.com/features/",
+      "plane": "6a5f6618402ace4b7699d533_488c1a99ae176f1d80b3ffd844e0a530_03-tab.webp",
+      "image": "6a4ba7d35cb6af73688d44f5_68fc4b2687a2f9ceaa6517b0d60ebc35_04-tab",
+      "imageW": 948,
+      "alt": "Classical marble statue wearing modern headphones and holding a yellow game controller."
+    },
+    {
+      "label": "Value Your Code",
+      "title": [
+        "Value",
+        "Your",
+        "Code"
+      ],
+      "desc": "Put a number on your software with our Cost to Replicate valuation and rebuild estimates.",
+      "mobileDesc": "Put a number on your software with our Cost to Replicate valuation and rebuild estimates.",
+      "href": "https://thecoderegistry.com/features/",
+      "plane": "6a5f6619392104d7740e59b9_04-tab-2.webp",
+      "image": "6a59f7cc6b9b58fcf00f2dca_04-tab-2",
+      "imageW": 890,
+      "alt": "Classical statue holding a yellow cable spool with yellow cable looping through marble cubes."
+    },
+    {
+      "label": "Ask Your Code",
+      "title": [
+        "Ask",
+        "Your",
+        "Code"
+      ],
+      "desc": "Query your codebase in plain English with Ada, Code IQ agents and our MCP server.",
+      "mobileDesc": "Query your codebase in plain English with Ada, Code IQ agents and our MCP server.",
+      "href": "https://thecoderegistry.com/features/",
+      "plane": "6a5f66195c7ffd1ddc5e30a2_4f643ed592e79cd87251c9bd88523ea4_05-tab.webp",
+      "image": "6a4ba7d419d95af100ef903e_ac9e227b0f83ac2eef9596c6f952c50e_03-tab",
+      "imageW": 948,
+      "alt": "Marble statue of a classical woman wearing sunglasses holding a bright yellow torch with beams."
+    }
+  ],
+  "tabLight": "6a5f65ca2d827ccdef919d7f_05-tab-light.svg",
+  "endtext": {
+    "lines": [
+      "Know your code.",
+      "Verify your code.",
+      "Value your code."
+    ],
+    "tile": "6a454b0242772e1e71ea6ddb_code-tile.png",
+    "tileAlt": "A stone tile with a carved command prompt symbol, greater-than sign and underscore."
+  },
+  "cdnCms": "https://cdn.prod.website-files.com/6a42cc87cc8921394d1917f3/",
+  "testimonials": {
+    "eyebrow": "Trusted by founders, investors and boards",
+    "items": [
+      {
+        "stats": [],
+        "quote": "“...the solution for Founders, CEO’s, investors and boards in the age of AI...”",
+        "name": "Mike Carter",
+        "role": "CEO",
+        "company": "EMG",
+        "rock": "6a56997a91b80c8814ae2e0c_testimonial-rock-1%20(1).avif",
+        "rockSrcset": "6a56997a91b80c8814ae2e0c_testimonial-rock-1%20(1)-p-500.avif 500w, 6a56997a91b80c8814ae2e0c_testimonial-rock-1%20(1)-p-800.avif 800w, 6a56997a91b80c8814ae2e0c_testimonial-rock-1%20(1)-p-1080.avif 1080w, 6a56997a91b80c8814ae2e0c_testimonial-rock-1%20(1).avif 1334w",
+        "avatar": "https://thecoderegistry.com/wp-content/uploads/2026/05/mc-tcr.png"
+      },
+      {
+        "stats": [],
+        "quote": "“...solving a need for every founder, board member and investor in the world...”",
+        "name": "John Loftus",
+        "role": "Software Entrepreneur & Investor",
+        "company": "",
+        "rock": "6a5699840d1b31fb8518bed9_testimonial-rock-2%20(1).avif",
+        "rockSrcset": "6a5699840d1b31fb8518bed9_testimonial-rock-2%20(1)-p-500.avif 500w, 6a5699840d1b31fb8518bed9_testimonial-rock-2%20(1)-p-800.avif 800w, 6a5699840d1b31fb8518bed9_testimonial-rock-2%20(1)-p-1080.avif 1080w, 6a5699840d1b31fb8518bed9_testimonial-rock-2%20(1).avif 1350w",
+        "avatar": "https://thecoderegistry.com/wp-content/uploads/2026/05/boa-tcr-_0004_Layer-7.webp"
+      },
+      {
+        "stats": [],
+        "quote": "“...business owners have a place to value and secure their code’s IP.”",
+        "name": "Ted Behm",
+        "role": "Partner",
+        "company": "Armstrong Teasdale",
+        "rock": "6a56998e14932a2b9b06c8c8_testimonial-rock-3%20(1).avif",
+        "rockSrcset": "6a56998e14932a2b9b06c8c8_testimonial-rock-3%20(1)-p-500.avif 500w, 6a56998e14932a2b9b06c8c8_testimonial-rock-3%20(1)-p-800.avif 800w, 6a56998e14932a2b9b06c8c8_testimonial-rock-3%20(1)-p-1080.avif 1080w, 6a56998e14932a2b9b06c8c8_testimonial-rock-3%20(1).avif 1334w",
+        "avatar": "https://cdn.theorg.com/411936f0-ae67-48fd-98e9-797364f6908e_thumb.jpg"
+      },
+      {
+        "stats": [],
+        "quote": "“...a great solution for CTO’s and CEO’s wanting to... better understand their code”",
+        "name": "Alex Zhitomirsky",
+        "role": "CEO",
+        "company": "Valex Consulting",
+        "rock": "6a56999578be11ad1c538a06_testimonial-rock-4%20(1).avif",
+        "rockSrcset": "6a56999578be11ad1c538a06_testimonial-rock-4%20(1)-p-500.avif 500w, 6a56999578be11ad1c538a06_testimonial-rock-4%20(1)-p-800.avif 800w, 6a56999578be11ad1c538a06_testimonial-rock-4%20(1)-p-1080.avif 1080w, 6a56999578be11ad1c538a06_testimonial-rock-4%20(1).avif 1334w",
+        "avatar": "https://valexconsultin.wpenginepowered.com/wp-content/uploads/2026/05/alex.webp"
+      }
+    ]
+  },
+  "why": {
+    "heading": "Independent. Deterministic. Board-ready.",
+    "image": {
+      "src": "6a427d511662656685c711f9_44fdd6f116cfd5db3fd1189e1b6acbff_column-graffiti",
+      "ext": "avif",
+      "widths": [
+        500,
+        800,
+        1080
+      ],
+      "full": 1220,
+      "alt": "Marble statue in classical robes spray-painting yellow graffiti saying Prime Corruption on a marble column."
+    },
+    "mobileImage": {
+      "src": "6a42e9a1462396f8763c9d31_9353eb9d300594b02fa2d49b8d20b676_column-graffiti-mobile",
+      "ext": "webp",
+      "widths": [
+        500,
+        800
+      ],
+      "full": 804,
+      "alt": "Marble statue with hood spray painting bright yellow graffiti on a fluted column."
+    },
+    "items": [
+      {
+        "title": "Independent of your developers",
+        "text": "Code is replicated into an encrypted vault on your schedule, separate from your development team, so the analysis is yours, not your vendor’s."
+      },
+      {
+        "title": "Deterministic, not guesswork",
+        "text": "Analysis runs across tens of thousands of rules rather than an LLM’s opinion, so the same code always gets the same answer."
+      },
+      {
+        "title": "Built for the boardroom",
+        "text": "Every replication sends a Red Amber Green code report, ready for leadership, investors and due diligence."
+      }
+    ],
+    "mobileItems": [
+      {
+        "title": "Independent of your developers",
+        "text": "Code is replicated into an encrypted vault on your schedule, separate from your development team, so the analysis is yours, not your vendor’s."
+      },
+      {
+        "title": "Deterministic, not guesswork",
+        "text": "Analysis runs across tens of thousands of rules rather than an LLM’s opinion, so the same code always gets the same answer."
+      },
+      {
+        "title": "Built for the boardroom",
+        "text": "Every replication sends a Red Amber Green code report, ready for leadership, investors and due diligence."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Turn code into clarity.",
+    "text": "Connect GitHub or upload a zip and get your first analysis in under 10 minutes.",
+    "button": "Get started free",
+    "href": "https://app.thecoderegistry.com/create-account",
+    "video": {
+      "mov": "https://cdn.jsdelivr.net/gh/MilovanovicMatija/prime@main/video-g-transparent-alpha.mov",
+      "webm": "https://cdn.jsdelivr.net/gh/MilovanovicMatija/prime@main/video-green-transparent.webm"
+    },
+    "gridBg": "6a58cbffd2a4e7bcf494e708_14a2612375822dc771ef8284ab991c23_footer-grid-bg.svg"
+  },
+  "footer": {
+    "badges": [
+      {
+        "lines": [
+          "NON-LLM",
+          "Deterministic"
+        ]
+      },
+      {
+        "lines": [
+          "AES",
+          "Encrypted",
+          "at rest"
+        ]
+      },
+      {
+        "lines": [
+          "3B+",
+          "Lines",
+          "analysed"
+        ]
+      },
+      {
+        "lines": [
+          "RAG",
+          "Board",
+          "report"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "title": "quick links",
+        "links": [
+          [
+            "Features",
+            "https://thecoderegistry.com/features/"
+          ],
+          [
+            "Pricing",
+            "https://thecoderegistry.com/simple-pricing/"
+          ],
+          [
+            "About",
+            "https://thecoderegistry.com/team/"
+          ]
+        ]
+      },
+      {
+        "title": "Resources",
+        "links": [
+          [
+            "Articles",
+            "https://thecoderegistry.com/articles/"
+          ],
+          [
+            "Case Studies",
+            "https://thecoderegistry.com/category/case-studies/"
+          ],
+          [
+            "Platform Updates",
+            "https://thecoderegistry.com/platform-updates/"
+          ]
+        ]
+      },
+      {
+        "title": "LEGAL",
+        "links": [
+          [
+            "Privacy",
+            "https://thecoderegistry.com/privacy-policy/"
+          ],
+          [
+            "Terms",
+            "https://thecoderegistry.com/terms-and-conditions/"
+          ],
+          [
+            "Contact",
+            "https://thecoderegistry.com/contact"
+          ]
+        ]
+      },
+      {
+        "title": "social",
+        "links": [
+          [
+            "Linkedin",
+            "https://www.linkedin.com/company/the-code-registry/",
+            true
+          ],
+          [
+            "X",
+            "https://x.com/TheCodeRegistry",
+            true
+          ],
+          [
+            "YouTube",
+            "https://www.youtube.com/@TheCodeRegistry",
+            true
+          ]
+        ]
+      }
+    ],
+    "copyright": "© 2026 The Code Registry | All Rights Reserved",
+    "marketplace": {
+      "href": "https://app.thecoderegistry.com/create-account",
+      "text": [
+        "Start free on",
+        "The Code Registry"
+      ]
+    }
+  },
+  "links": {
+    "home": "https://thecoderegistry.com/",
+    "login": "https://app.thecoderegistry.com/login",
+    "start": "https://app.thecoderegistry.com/create-account",
+    "features": "https://thecoderegistry.com/features/",
+    "pricing": "https://thecoderegistry.com/simple-pricing/",
+    "cases": "https://thecoderegistry.com/category/case-studies/",
+    "articles": "https://thecoderegistry.com/articles/",
+    "about": "https://thecoderegistry.com/team/"
+  }
+}

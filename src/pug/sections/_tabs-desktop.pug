@@ -1,0 +1,17 @@
+//- Desktop Act 2: five product tabs. Index i here = 3D image plane i = nav item i.
+.tabs-ui
+  each tab, i in tabs
+    .tab-content(data-tab=i)
+      .tab-title
+        each line in tab.title
+          .tab-title__line
+            .tab-title__inner= line
+      .tab-copy
+        p.tab-desc!= tab.desc
+        +button('Discover more', tab.href, 'primary', 'flex')(class="hero-btn")
+  .tabs-nav
+    each tab, i in tabs
+      button.tab-nav__item(type="button" data-tab=i)
+        .tab-nav__label= tab.label
+        .tab-nav__bar
+          .tab-nav__fill

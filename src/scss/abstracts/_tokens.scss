@@ -1,0 +1,61 @@
+// Design tokens, values taken from the live site's Webflow variables.
+@use 'sass:map';
+
+$cdn: 'https://cdn.prod.website-files.com/6a3e64ff64a92f2281e8e82a/';
+
+$colors: (
+  // The Code Registry palette: ink #040035, purple #5338FA, paper #F4F2EF (greys tinted to the ink)
+  'black': #040035,
+  'accent': #5338fa,
+  'accent-light': #8c7bff,   // purple lifted for text/lines on the dark ink background
+  'on-accent': #fff,
+  'white': #fff,
+  'n100': #f4f2ef,
+  'n500': #8d8ba8,
+  'n600': #5d5a82,
+  'n700': #3b3866,
+  'n800': #26234f,
+  'n900': #15123f,
+  'light-grey': #b9b7cc,
+  'text-alt': #040035,
+  'tag-yellow': #ffbe0b,
+  'tag-red': #ff704c,
+  'tag-green': #00d69f
+);
+
+@function color($name) {
+  @return map.get($colors, $name);
+}
+
+$font-sans: 'Tt Interphases Pro Trial', Arial, sans-serif;
+$font-mono: 'Tt Interphases Pro Mono Variable Trial Upright', Arial, sans-serif;
+
+// Easing curves used across the site
+$ease-out-quart: cubic-bezier(.165, .84, .44, 1);
+$ease-in-out-quart: cubic-bezier(.76, 0, .24, 1);
+$ease-in-out-circ: cubic-bezier(.77, 0, .175, 1);
+$ease-hover: cubic-bezier(.625, .05, 0, 1);
+$ease-click: cubic-bezier(.4, 0, .2, 1);
+$ease-focus: cubic-bezier(.32, .72, 0, 1);
+
+:root {
+  @each $name, $value in $colors {
+    --c-#{$name}: #{$value};
+  }
+
+  --font-sans: #{$font-sans};
+  --font-mono: #{$font-mono};
+
+  // Responsive tokens (overridden per breakpoint below)
+  --global-padding: 2rem;
+  --container-large: 90rem;
+  --text-regular: 1rem;
+  --text-small: .875rem;
+  --text-xsmall: .75rem;
+  --text-medium: 1.125rem;
+
+  // Stage / hero
+  --hero-top: 8.5rem;
+  --hero-fs: min(4.8vw, 78px);
+  --footer: 84px;
+}

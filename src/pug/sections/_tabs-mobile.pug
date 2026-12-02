@@ -1,0 +1,28 @@
+//- Tablet/phone tabs: accordion (hidden on desktop). First item starts open.
+section.section_tabs
+  .padding-global
+    .container-large
+      .tabs-ui-mobile
+        .tabs_tablet-wrapper
+          each tab, i in tabs
+            .tabs_tablet-content-wrapper
+              .tabs_tablet-content-wrap(data-tabs-accordion class={'is-active': i === 0})
+                button.tabs_content-top(type="button" aria-expanded=String(i === 0))
+                  .tabs_content-inner
+                    .tabs_content-heading
+                      p.text-size-large.tabs_content-text= tab.label
+                  .tabs_icon-wrap
+                    +icon('plus-cross')
+                    .why_icon-circle
+                .tabs_line
+                .tabs_paragraph-wrap(style=i === 0 ? 'height:auto' : 'height:0px')
+                  .vertical-spacer.custom-3(aria-hidden="true")
+                  p.paragraph= tab.mobileDesc
+                  +button('Discover more', tab.href, 'primary', 'block')
+                  - const base = cdn + tab.image
+                  img.tab-nav__image-mobile(
+                    src=base + '.webp'
+                    srcset=`${base}-p-500.webp 500w, ${base}-p-800.webp 800w, ${base}.webp ${tab.imageW}w`
+                    sizes=`(max-width: ${tab.imageW}px) 100vw, ${tab.imageW}px`
+                    loading="lazy"
+                    alt=tab.alt)

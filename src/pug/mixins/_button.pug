@@ -1,0 +1,11 @@
+//- Pill button with the per-character roll on hover (see js/modules/button066.js)
+//- variant: 'primary' (yellow) | 'secondary' (outline) | 'tertiary' (dark, for the yellow CTA)
+//- arrow: false | 'flex' (desktop tabs) | 'block' (mobile accordion — 2px taller, as on live)
+mixin button(text, href, variant = 'primary', arrow = false)
+  a.button-066(data-button-066 href=href class={'is-secondary': variant === 'secondary', 'is-tertiary': variant === 'tertiary'})&attributes(attributes)
+    span.button-066__bg
+    span.button-066__inner
+      span.button-066__text(data-button-066-text)= text
+      if arrow
+        span.btn-arrow(class={'is-block': arrow === 'block'})
+          +icon('arrow')

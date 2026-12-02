@@ -1,0 +1,55 @@
+//- Pinned scroll stage (Act 1). The page scrolls through .stage-scroll while
+//- .threejs stays stuck to the viewport; js/modules/stage.js maps scroll to 0..1.
+.stage-scroll
+  .threejs
+    .bg
+    img.grid-bg(src=cdn + "6a45168c7316606c592707d9_grid.svg" alt="")
+    .canvas
+      canvas#webgl
+    .container-large.is-relative
+      .hero-behind
+        h1.heading_group-h1
+          .hero-title
+            .hero-clip.hero-clip--l
+              .line.line--left= hero.left
+            .hero-clip.hero-clip--r
+              .line.line--right= hero.right
+        #heroCopy.hero-copy
+          p.hero-desc= hero.desc
+          +button('Get started free', links.start)(class="hero-btn")
+
+      .stage.stage--behind
+        .stage__item(data-stage="stats")
+          .stats
+            each stat in stats
+              .stat
+                p.num(data-to=stat.to data-suffix=stat.suffix) 0
+                p.stat__label= stat.label
+
+    .logo-bar
+      .marquee
+        .marquee__track
+          each logo in logos
+            if logo.file
+              img.logo(src=cdn + logo.file alt=logo.alt + " logo" class={'max-width': logo.narrow})
+            else
+              span.logo.logo--text= logo.text
+
+    .stage
+      .stage__item(data-stage="endtext")
+        .endtext
+          each line, i in endtext.lines
+            .endtext__line
+              .endtext__inner
+                p.endtext__base= line
+                p.endtext__fill(aria-hidden="true")= line
+                if i === endtext.lines.length - 1
+                  img.endtext__tile(src=cdn + endtext.tile alt=endtext.tileAlt)
+
+    //- Desktop only: statement fades in over the stage, then Act 2 (tabs)
+    include _statement-desktop
+    include _tabs-desktop
+
+//- Tablet/phone: statement + tab accordion are normal flow sections below the stage
+include _statement-mobile
+include _tabs-mobile

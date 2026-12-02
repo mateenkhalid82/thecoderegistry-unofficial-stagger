@@ -1,0 +1,104 @@
+//- Testimonials: a desktop carousel (yellow card + floating rock per slide) and a
+//- separate tablet/phone carousel. Same people; desktop starts with the last one.
+-
+  const items = testimonials.items
+  const deskBase = [items[items.length - 1], ...items.slice(0, -1)]
+  // Swiper loop + centred auto-width needs ~8 slides to fill both sides; repeat short lists
+  const deskItems = deskBase.length < 8 ? [...deskBase, ...deskBase] : deskBase
+  const avatarSrc = (t) => (t.avatar.startsWith("http") ? t.avatar : cdnCms + t.avatar)
+  const rockSrcset = (t) => t.rockSrcset.split(', ').map((s) => cdnCms + s).join(', ')
+
+mixin stats(t)
+  .testimonial_stats-wrap
+    each s in t.stats
+      .testimonial_stats
+        h3.text-size-alt1.font-alternate.text-style-allcaps= s.value
+        .text-size-small= s.label
+
+mixin author(t, showCompany)
+  .testimonials_author
+    .testimonials_image-wrap
+      if t.avatar
+        img(src=avatarSrc(t) loading="lazy" alt="")
+      else
+        .testimonials_initials= t.name.split(" ").map((w) => w[0]).join("")
+    .testimonial_name
+      .font-heading.text-size-medium.text-weight-medium= t.name
+      .font-heading.text-size-medium= t.role
+      if showCompany && t.company
+        .font-heading.text-size-medium= t.company
+
+mixin logo(t)
+  .testimonial_logo-wrap
+    if t.logo
+      img.testimonial_logo-image(src=cdnCms + t.logo loading="lazy" alt=t.company ? t.company + " logo" : "")
+    else
+      .testimonial_logo-text= t.company || t.name
+
+//- ======== Desktop ========
+section.section_testimonials
+  .padding-global.padding-section-large.is-testimonials
+    .container-large.is-relative
+      .vertical-spacer.is-xlarge(aria-hidden="true")
+      .testimonial_heading.is-inner
+        p.eyebrow-text.is-v2= testimonials.eyebrow
+      .team-slider_component
+        .parent-relative
+          .team-slider_cms_wrap.swiper
+            .team-slider_cms_list.swiper-wrapper(role="list")
+              each t in deskItems
+                - const hasStats = t.stats.length > 0
+                .team-slider_cms_item.swiper-slide(role="listitem")
+                  .testimonials_card-wrap
+                    .testimonials_card
+                      .testimonials_top-wrap
+                        +logo(t)
+                        +stats(t)
+                      .testimonials_bottom-wrap(class={'is-center': !hasStats})
+                        .testimonials_quote
+                          h2.heading-style-h6.text-weight-medium.is-custom= t.quote
+                        //- live hides the company line on cards without stats
+                        +author(t, hasStats)
+                      .testimonials_card-overlay
+                    .testimonials_rock-wrapper
+                      .testimonials_rock-wrap
+                        img.testimonials_rock(src=cdnCms + t.rock srcset=rockSrcset(t) sizes="100vw" loading="lazy" alt="")
+          //- card outline lines
+          .card-parent-lines
+            .marquee_parent-absolute
+              .vertical-line.is-right
+              .vertical-line
+              .horizontal-line.is-top
+              .horizontal-line
+          .testimonial-arrow_wrapper
+            button.testimonial_arrow.is-prev(type="button" aria-label="Previous testimonial")
+              +icon('arrow-left')
+            button.testimonial_arrow.is-next(type="button" aria-label="Next testimonial")
+              +icon('arrow-right')
+      .vertical-spacer.is-xlarge(aria-hidden="true")
+  .horizontal-line.is-top
+  .horizontal-line
+
+  //- ======== Tablet/phone ========
+  .section_m-testimonials
+    .container-large
+      .s_component
+        .testimonial_heading.is-static
+          p.eyebrow-text= testimonials.eyebrow
+        .m-testimonials_spacer
+        .s_wrap.swiper
+          .s_list.swiper-wrapper(role="list")
+            each t in items
+              .s_item.swiper-slide(role="listitem")
+                .testimonials_card-wrap
+                  .testimonials_card
+                    .testimonials_top-wrap
+                      +logo(t)
+                      +stats(t)
+                    .testimonials_quote
+                      h2.heading-style-h6.text-weight-medium= t.quote
+                    +author(t, true)
+                    .testimonials_card-overlay
+                    .vertical-spacer.is-4px(aria-hidden="true")
+                  .testimonials_rock-wrap
+                    img.testimonials_rock(src=cdnCms + t.rock srcset=rockSrcset(t) sizes="100vw" loading="eager" alt="")

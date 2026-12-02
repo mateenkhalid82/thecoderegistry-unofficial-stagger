@@ -1,0 +1,168 @@
+@use '../abstracts/mixins' as *;
+
+$ease: cubic-bezier(.65, 0, .35, 1);
+
+.section_why {
+  position: relative;
+  overflow: clip;
+}
+
+.why_heading-wrap {
+  width: 60ch;
+  @include below('sm') { width: 100%; }
+}
+
+// extra grid lines (positions from live)
+.horizontal-line {
+  &.is-why-2 { inset: 0 0 auto; min-width: 50vw; margin-top: 11.25rem; transform: translate(-80%); }
+  &.is-why-3 { inset: 0 0 auto; min-width: 70vw; margin-top: 31.875rem; transform: translate(-80%); }
+}
+
+// ======== Desktop ========
+.why_wrapper {
+  position: relative;
+  display: flex;
+  height: 103rem;
+
+  @include below('md') { display: none; }
+}
+
+.why_image-wrap {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  aspect-ratio: 603 / 1655;
+}
+
+.why_image { width: 100%; height: 100%; }
+
+// text column sticks while the tall image scrolls past
+.why_content-wrapper {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-flow: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 1.5rem;
+  height: 35rem;
+  padding: 15rem 0 9rem 10%;
+}
+
+.why_content-top { display: flex; gap: 1.75rem; }
+.why_content-number { color: var(--c-accent-light); }
+
+.why_paragraph-wrap {
+  width: 85%;
+  height: auto;
+  overflow: hidden;
+  color: var(--c-n100);
+  font-size: var(--text-xlarge);
+}
+
+.why_spacer { display: block; }
+
+// ======== Tablet/phone ========
+.why_tablet-wrapper {
+  position: relative;
+  display: none;
+
+  @include below('md') { display: flex; flex-flow: column; height: auto; }
+}
+
+.why_image-overlay { display: none; }
+
+[data-why-accordion] {
+  .why_content-number { color: #343434; transition: color .5s $ease; }
+  .why_content-heading { color: #343434; transition: color .5s $ease .05s; }
+  .why_icon-circle { opacity: 0; transition: opacity .45s $ease .1s; }
+  .why_icon { transform: rotate(0deg); transition: transform .5s $ease .1s; }
+  .why_paragraph-wrap { height: 0; overflow: hidden; transition: height .55s $ease; }
+  .why_content-top { cursor: pointer; }
+
+  &.is-active {
+    .why_content-number { color: var(--c-accent-light); }
+    .why_content-heading { color: var(--c-n100); }
+    .why_icon-circle { opacity: 1; }
+    .why_icon { transform: rotate(45deg); }
+  }
+}
+
+@include below('md') {
+  [data-why-accordion] {
+    .why_content-number, .why_content-heading { color: var(--c-light-grey); }
+  }
+
+  .why_tablet-content-wrapper {
+    position: static;
+    display: flex;
+    flex-flow: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    margin-bottom: 3rem;
+  }
+
+  .why_tablet-content-wrap {
+    position: relative;
+    display: flex;
+    flex-flow: column;
+    padding: 2.5rem 0 1.25rem;
+    border-bottom: 1px solid var(--c-n800);
+
+    @include below('xs') { padding-top: 1.5rem; }
+  }
+
+  .why_content-top {
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    text-align: left;
+  }
+
+  .why_content-inner {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .why_content-heading { color: var(--c-n100); }
+
+  .why_icon-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: .5rem;
+    border: 1px solid var(--c-n800);
+    border-radius: 100%;
+  }
+
+  .why_icon { width: .75rem; height: .75rem; }
+  .is-active .why_icon { color: var(--c-accent-light); }
+
+  .why_icon-circle {
+    position: absolute;
+    width: .5rem;
+    height: .5rem;
+    border: 1px solid var(--c-accent-light);
+    border-radius: 100%;
+  }
+
+  .why_paragraph-wrap { width: 100%; padding-top: 2rem; }
+  .why_spacer { display: none; }
+
+  .why_tablet-image-wrap { position: relative; z-index: 2; display: flex; width: 100%; }
+  .why_image.desktop { display: none; }
+  .why_image.mobile { display: block; }
+
+  .why_image-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    background-image: linear-gradient(0deg, var(--c-black) 1%, #16161600 29%);
+  }
+}
+
+@include below('xs') {
+  .why_content-top { gap: 1rem; }
+  .why_tablet-content-wrapper { gap: 2rem; }
+}

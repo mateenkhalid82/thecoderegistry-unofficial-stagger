@@ -1,0 +1,16 @@
+// Self-hosted font files in src/assets/fonts.
+// Note: these are the TT Interphases *Trial* builds the live site ships;
+// swap in licensed files before publishing.
+@mixin face($family, $file, $weight) {
+  @font-face {
+    font-family: $family;
+    src: url('/assets/fonts/#{$file}.woff2') format('woff2');
+    font-weight: $weight;
+    font-style: normal;
+    font-display: swap;
+  }
+}
+
+@include face('Tt Interphases Pro Trial', 'tt-interphases-pro-regular', 400);
+@include face('Tt Interphases Pro Trial', 'tt-interphases-pro-medium', 500);
+@include face('Tt Interphases Pro Mono Variable Trial Upright', 'tt-interphases-pro-mono-variable', 400 700);

@@ -1,0 +1,67 @@
+//- CTA + footer in one yellow sticky track (300svh). js/modules/footer.js scrubs:
+//- CTA fades out → big logo slides down → badges, links and legal fade in.
+section.section_cta-2
+  .padding-global
+    .container-large
+      .cta-sticky
+        .cta-track
+          .parent-relative
+            .footer_logo-wrap-2(aria-hidden="true")
+              +icon('footer-logo')
+            .footer_logo-wrap-2.is-above(aria-hidden="true")
+              +icon('footer-logo')
+
+            .cta-component-2
+              .cta-content-2
+                .cta-content-text
+                  h2.heading-style-h5.text-weight-medium= cta.title
+                  p.text-size-medium= cta.text
+                .button-group
+                  +button(cta.button, cta.href, 'tertiary')
+              .cta-image_wrapper-2.is-custom
+                .video-wrapper-2
+                  .bg-video-2
+                    .video-transparent-wrap
+                      //- HEVC with alpha for Safari, VP9 WebM with alpha for the rest
+                      video.video-transparent(muted playsinline preload="metadata")
+                        source(src=cta.video.mov type='video/mp4; codecs=hvc1')
+                        source(src=cta.video.webm type="video/webm")
+
+            footer.footer_comp-2
+              .footer_top-wrap-2
+                .footer_certificate-wrap
+                  each b in footer.badges
+                    .footer_certificate
+                      if b.lines
+                        //- Stone coin drawn in CSS: TCR has no third-party badges, so these state its own claims
+                        .footer_coin
+                          each line, li in b.lines
+                            span(class={"is-big": li === 0})= line
+                      else
+                        img.footer_badge(src=cdn + b.file loading="lazy" alt=b.alt)
+                  if footer.marketplace
+                    a.footer_certificate-text(href=footer.marketplace.href target="_blank" rel="noopener")
+                      if footer.marketplace.text
+                        span.footer_badge-copy
+                          each line in footer.marketplace.text
+                            span= line
+                      else
+                        img.footer_badge-text(src=cdn + footer.marketplace.img loading="lazy" alt=footer.marketplace.alt)
+                nav.footer_links-wrapper(aria-label="Footer")
+                  each group in footer.groups
+                    .footer_links-wrap
+                      .footer_link-group.is-right-border-1
+                        .footer_group-title= group.title
+                        ul.footer_link-list
+                          each link in group.links
+                            li.footer_link-item
+                              a.footer_link(href=link[1] target=link[2] ? '_blank' : null rel=link[2] ? 'noopener' : null)
+                                .text-size-regular= link[0]
+                                .nav-line
+              .footer_bottom-wrap-2
+                .footer_legal-wrap
+                  .footer_legal
+                    .text-size-small= footer.copyright
+                  //- live's "Manage Cookies" button belongs to its cookie-consent plugin (hidden there too); add it with a consent tool
+
+            .cta-2_lines-bg-wrap(aria-hidden="true")

@@ -1,0 +1,257 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+// ======== Desktop Act 2 (inside the pinned stage) ========
+.tabs-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+
+  .act2 & { opacity: 1; }
+  @include below('md') { display: none !important; }
+}
+
+// Act 2 hides every Act 1 layer
+.act2 {
+  .grid-bg, .hero-behind, .stage, .logo-bar { opacity: 0 !important; pointer-events: none; }
+}
+
+.tab-content { position: absolute; inset: 0; }
+
+.tab-title {
+  position: absolute;
+  left: 2.6rem;
+  bottom: 100px;
+  margin: 0;
+}
+
+.tab-title__line {
+  display: block;
+  overflow: hidden;
+  padding: .04em .06em .2em;
+  margin: -2em -.06em -.2em;
+}
+
+.tab-title__inner {
+  display: block;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 90px;
+  line-height: 140%;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  transform: translateY(130%);
+  will-change: transform;
+}
+
+.tab-copy {
+  position: absolute;
+  right: 4rem;
+  bottom: 100px;
+  width: 22rem;
+  max-width: 32%;
+  opacity: 0;
+  pointer-events: auto;
+  will-change: transform, opacity;
+
+  .tab-content.in-progress & { z-index: 5; }
+}
+
+.tab-desc {
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.btn-arrow {
+  display: flex;
+  &.is-block { display: block; }
+}
+
+.tabs-nav {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  padding: 0 2.6rem 2rem;
+  pointer-events: auto;
+
+  body:not(.act2) & { pointer-events: none; }
+
+  // dark fade behind the nav so the labels stay readable over the image
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    z-index: -1;
+    width: 100%;
+    height: 250px;
+    background: linear-gradient(180deg, rgba(26, 26, 26, 0) 0%, rgba(26, 26, 26, .92) 80%);
+    backdrop-filter: blur(2px);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 60%);
+  }
+}
+
+.tab-nav__item {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  text-align: left;
+}
+
+.tab-nav__label {
+  padding: 12px 12px 0;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 18px;
+  opacity: .5;
+  transition: opacity .3s ease;
+
+  .is-active > & { opacity: 1; }
+}
+
+.tab-nav__bar {
+  width: 100%;
+  height: 1px;
+  overflow: hidden;
+  background: var(--c-n800);
+}
+
+.tab-nav__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--c-accent-light);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+@media (min-width: 992px) and (max-width: 1600px) {
+  .tab-title__inner { font-size: 5.4vw; line-height: 155%; }
+}
+
+// ======== Tablet/phone accordion ========
+.section_tabs {
+  display: none;
+  @include below('md') { display: block; }
+}
+
+@include below('md') {
+  .tabs_tablet-wrapper { display: flex; flex-flow: column; }
+
+  .tabs_tablet-content-wrapper {
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 3rem;
+  }
+
+  .tabs_tablet-content-wrap {
+    position: relative;
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    @include below('sm') { width: 100%; }
+  }
+
+  .tabs_content-top {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding-block: 1.375rem;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .tabs_content-inner { display: flex; justify-content: center; align-items: center; }
+
+  .tabs_content-heading {
+    color: var(--c-n800);
+    transition: color .5s cubic-bezier(.65, 0, .35, 1) .05s;
+
+    .is-active & { color: var(--c-n100); }
+  }
+
+  .tabs_content-text { color: var(--c-light-grey); }
+
+  .tabs_icon-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: .5rem;
+  }
+
+  .why_icon {
+    width: .75rem;
+    height: .75rem;
+    transform: rotate(0deg);
+    transition: transform .5s cubic-bezier(.65, 0, .35, 1) .1s, color .4s;
+
+    .is-active & { color: var(--c-accent-light); transform: rotate(45deg); }
+  }
+
+  .why_icon-circle {
+    position: absolute;
+    width: .5rem;
+    height: .5rem;
+    border: 1px solid var(--c-accent-light);
+    border-radius: 100%;
+    opacity: 0;
+    transition: opacity .45s cubic-bezier(.65, 0, .35, 1) .1s;
+
+    .is-active & { opacity: 1; }
+  }
+
+  .tabs_line {
+    position: relative;
+    left: -10%;
+    z-index: 2;
+    display: flex;
+    width: 120%;
+    height: 1px;
+    background-color: var(--c-n800);
+  }
+
+  .tabs_paragraph-wrap {
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 1.5rem;
+    overflow: hidden;
+    font-size: var(--text-large);
+    transition: height .55s cubic-bezier(.65, 0, .35, 1);
+
+    // fade the bottom of the image into the page
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 30%;
+      background: linear-gradient(180deg, rgba(26, 26, 26, 0) 0%, rgba(26, 26, 26, .98) 97%);
+      backdrop-filter: blur(2px);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 70%);
+    }
+  }
+
+  .tab-nav__image-mobile { width: 100%; }
+}

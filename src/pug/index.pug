@@ -1,0 +1,13 @@
+extends layouts/base
+
+include mixins/_icon
+include mixins/_button
+
+block content
+  include sections/_nav
+  main.main-wrapper
+    include sections/_preloader
+    include sections/_stage
+    include sections/_testimonials
+    include sections/_why
+  include sections/_footer

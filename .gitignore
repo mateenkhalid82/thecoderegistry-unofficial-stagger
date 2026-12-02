@@ -1,0 +1,29 @@
+# Dependencies and build output
+node_modules
+dist
+
+# Logs and environment
+*.log
+npm-debug.log*
+.env
+.env.*
+
+# Editor and OS files
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Backups of the original Prime Security copy and colours
+*.bak
+src/data/site.primesec.json
+prime-security-case-study.html
+
+# Third-party assets that must not be published:
+# Prime Security's 3D statue models, and trial fonts not licensed for distribution
+src/public/models/
+src/assets/fonts/

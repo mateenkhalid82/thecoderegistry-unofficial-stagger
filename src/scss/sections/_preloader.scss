@@ -1,0 +1,72 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+// Preloader colours: change them here (or override these variables anywhere) to recolour it
+.preloader {
+  --preloader-bg: var(--c-black);
+  --preloader-text: var(--c-n100);
+  --preloader-track: rgb(245 245 240 / .14);
+  --preloader-grid-opacity: .5;
+
+  position: fixed;
+  inset: 0;
+  width: 100vw;   // full viewport incl. scrollbar, so it doesn't re-centre when the scrollbar appears
+  z-index: 1001;
+  display: grid;
+  gap: 16px;
+  place-items: center;
+  overflow: hidden;
+  background: var(--preloader-bg);
+  transition: transform .85s $ease-in-out-quart;
+  will-change: transform;   // own GPU layer from the start, so the slide-up never waits on a full-screen repaint
+
+  &.is-done { transform: translateY(-100%); }
+}
+
+.preloader__grid {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  object-position: center;
+  opacity: var(--preloader-grid-opacity);
+  transform: scale(1.1);
+}
+
+.preloader__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  width: min(440px, 64vw);
+}
+
+.preloader__num {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  color: var(--preloader-text);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(4rem, 13vw, 9rem);
+  line-height: .9;
+  font-variant-numeric: tabular-nums;
+
+  @include below('lg') { font-size: clamp(3.4rem, 20vw, 6rem); }
+}
+
+// Room for "100" from the start, so the block doesn't slide as digits are added.
+// Tabular digits in this font are .6em wide (1ch is wider, so it would leave "100%" off-centre).
+.plnum { min-width: 1.801em; text-align: right; }
+
+.preloader__bar {
+  width: 100%;
+  height: 2px;
+  overflow: hidden;
+  background: var(--preloader-track);
+}
+
+// Live site: #plBar has no styles of its own (its CSS targets `.preloader__bar span`), so only the
+// faint track shows; the yellow fill never renders. Kept unstyled to match.

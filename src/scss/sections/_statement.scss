@@ -1,0 +1,48 @@
+@use '../abstracts/mixins' as *;
+
+.section_statement { position: relative; }
+
+// Desktop: layered over the pinned stage, opacity driven by scroll
+.section_statement.is-homepage {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+
+  @include below('md') { display: none; }
+}
+
+// Tablet/phone: normal section after the stage, pulled up half a screen
+.section_statement.show-tablet {
+  display: none;
+  opacity: 0;
+
+  @include below('md') {
+    display: block;
+
+    &.offset-margin-top { margin-top: -50vh; }
+  }
+}
+
+.uc_statement_wrap {
+  display: flex;
+  flex-flow: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.statement-outline { display: none; }
+
+.text-size-alt3 {
+  color: var(--c-light-grey);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+// words wrapped by statement.js; dim words scrub to full opacity
+.stmt-word { will-change: opacity; }

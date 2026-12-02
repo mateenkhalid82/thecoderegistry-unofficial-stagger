@@ -1,0 +1,354 @@
+@use '../abstracts/tokens' as *;
+@use '../abstracts/mixins' as *;
+
+// Sticky stage: the page scrolls through .stage-scroll while .threejs stays pinned.
+.stage-scroll {
+  position: relative;
+  height: 1480vh;
+
+  @include below('md') { height: 560vh; }
+}
+
+.threejs {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--c-black);
+}
+
+.grid-bg {
+  position: absolute;
+  inset: 50vh 0 auto;
+  z-index: 1;
+  width: 100%;
+  height: 50vh;
+  object-fit: cover;
+  object-position: center top;
+  transform-origin: center top;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+#webgl {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: block;
+  width: 100%;
+  height: 100vh;
+}
+
+.hero-behind {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-title { margin: 0; font-weight: 500; }
+
+.hero-clip {
+  position: absolute;
+  height: 1.22em;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--hero-fs);
+  line-height: 1;
+  letter-spacing: -.02em;
+
+  &--l {
+    top: var(--hero-top);
+    left: 2.4rem;
+    right: 50%;
+  }
+
+  &--r {
+    top: calc(var(--hero-top) + 1.02em);
+    left: 50%;
+    right: 2.4rem;
+    text-align: right;
+  }
+}
+
+.line {
+  display: inline-block;
+  // room for descenders inside the overflow:hidden clip
+  padding-bottom: .2em;
+  margin-bottom: -.2em;
+  white-space: nowrap;
+  color: var(--c-n100);
+  will-change: transform;
+}
+
+.hero-copy {
+  position: absolute;
+  top: calc(var(--hero-top) + var(--hero-fs) + 43px);
+  left: 2.6rem;
+  pointer-events: auto;
+}
+
+.hero-desc {
+  max-width: 26rem;
+  color: var(--c-light-grey);
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 26px;
+
+  @include below('md') { font-size: 1rem; }
+}
+
+.hero-btn { margin-top: 38px; }
+
+// ---------- responsive (values from the live stage CSS) ----------
+@media (min-width: 480px) and (max-width: 1024px) {
+  .line.line--right { font-size: clamp(2rem, 9vw, 3.6rem); height: 1.22em; }
+}
+
+@include below('lg') {
+  .hero-clip--l { top: 12vh; left: 1.3rem; right: 1.3rem; }
+  .hero-clip--r { top: calc(12vh + 1.05em); left: 1.3rem; right: 1.3rem; text-align: left; }
+  .hero-copy { top: 31vh; left: 1.4rem; }
+  .hero-desc { max-width: 82vw; }
+  .hero-btn { margin-top: 28px; }
+}
+
+@include below('md') {
+  :root { --extra-h: max(0px, 100vh - 667px); }
+
+  .hero-behind {
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 6rem 1.125rem;
+  }
+
+  .hero-title { position: static; }
+
+  .hero-clip {
+    position: static;
+    display: block;
+    height: auto;
+    font-size: 65px;
+    line-height: 65px;
+  }
+
+  .hero-clip--l,
+  .hero-clip--r { inset: auto; text-align: left; }
+
+  .line { color: #fff; white-space: normal; }
+  .hero-copy { position: static; }
+
+  #webgl {
+    max-height: calc(75vh + var(--extra-h) * .45);
+    margin-top: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-clip { font-size: 14.6vw; line-height: 14.4vw; }
+}
+
+// ---------- stage layers (stats, end text) ----------
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+
+  &--behind { z-index: 5; }
+}
+
+.stage__item {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .55s ease;
+
+  &.is-active { opacity: 1; }
+
+  // end text is driven entirely by scroll (clip-path/transform), never faded
+  &[data-stage='endtext'] { opacity: 1; transition: none; }
+}
+
+// ---------- stats ----------
+.stats { position: absolute; inset: 0; }
+
+.stat {
+  position: absolute;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+
+  &:nth-child(1) { top: 20vh; left: 4%; }
+  &:nth-child(2) { top: 50vh; left: 4%; }
+  &:nth-child(3) {
+    top: 50vh;
+    left: 66%;
+    gap: 6px;
+
+    .stat__label { margin-top: 30px; max-width: 18ch; }
+  }
+
+  .num {
+    color: #fff;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 160px;
+    line-height: 160px;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+  }
+}
+
+.stat__label {
+  max-width: 13ch;
+  margin-top: 10px;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+// ---------- logo marquee ----------
+.logo-bar {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 6;
+  display: flex;
+  align-items: stretch;
+  height: var(--footer);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .6s ease;
+
+  .show-logos & { opacity: 1; }
+}
+
+.marquee {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 2rem;
+  overflow: hidden;
+}
+
+.marquee__track {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rem;
+  padding-left: 2rem;
+  white-space: nowrap;
+  will-change: transform;
+
+  .logo { opacity: .9; }
+  .logo.max-width { max-width: 9rem; }
+  .logo--text { font-family: var(--font-mono); font-size: 1.125rem; letter-spacing: .04em; text-transform: uppercase; }
+}
+
+// ---------- end text ("Before / In / After the code.") ----------
+.endtext {
+  position: absolute;
+  top: 50px;
+  left: 2.6rem;
+  width: 95%;
+  margin: 0;
+  padding-top: 80px;
+}
+
+.endtext__line { display: block; overflow: hidden; }
+
+.endtext__inner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  transform: translateY(120%);
+  will-change: transform;
+}
+
+.endtext__base,
+.endtext__fill {
+  display: block;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 130px;
+  line-height: 130px;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+
+.endtext__base { color: var(--c-n600); opacity: .3; }
+
+.endtext__fill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  color: #fff;
+  transform: translateY(-50%);
+  clip-path: inset(0 100% 0 0);
+  will-change: clip-path;
+}
+
+.endtext__tile {
+  flex: none;
+  width: 144px;
+  height: 144px;
+  margin-left: -30px;
+  padding-left: 10px;
+  object-fit: contain;
+  background: var(--c-black);
+  clip-path: inset(0 100% 0 0);
+  pointer-events: none;
+  will-change: clip-path;
+}
+
+// ---------- stage responsive (values from the live stage CSS) ----------
+@media (min-width: 992px) and (max-width: 1600px) {
+  .stat .num { font-size: 10.5vw; }
+}
+
+@include below('lg') {
+  .endtext { left: 1.4rem; }
+  .endtext__base, .endtext__fill { font-size: clamp(2.4rem, 11vw, 4.6rem); line-height: 1.04; }
+  .endtext__tile { width: 2.2rem; height: 2.2rem; margin-left: .6rem; }
+
+  .stat .num { font-size: clamp(2.4rem, 13vw, 4.4rem); line-height: 1; }
+  .stat__label { max-width: 16ch; margin-top: 4px; font-size: 12px; }
+  .stat, .stat:nth-child(3) { flex-direction: row; align-items: flex-start; gap: 14px; }
+  .stat:nth-child(1) { top: 11vh; left: 1.125rem; }
+  .stat:nth-child(2) { top: 25vh; left: 1.125rem; }
+  .stat:nth-child(3) { top: 39vh; left: 1.125rem; }
+  .stat:nth-child(3) .stat__label { max-width: 16ch; margin-top: 4px; }
+}
+
+@include below('md') {
+  .stats { top: 30px; }
+  .stat .num { font-size: 72px; line-height: 72px; }
+  .stat__label { max-width: 18ch; font-size: 14px; line-height: 16px; }
+  .stat:nth-child(1) { top: 9vh; left: 1.4rem; }
+  .stat:nth-child(2) { top: calc(9vh + 80px + var(--extra-h) * .1); left: 1.4rem; }
+  .stat:nth-child(3) { top: calc(9vh + 158px + var(--extra-h) * .2); left: 1.4rem; }
+
+  .logo-bar { top: calc(9vh + 284px + var(--extra-h) * .35); bottom: auto; height: auto; justify-content: flex-start; }
+  .marquee__track { gap: 2rem; padding-left: 1.4rem; }
+
+  .endtext { left: 1.4rem; }
+  .endtext__base, .endtext__fill { font-size: min(65px, 11vw); line-height: min(65px, 11vw); }
+  .endtext__tile { width: 2.8rem; height: 2.8rem; margin-left: .5rem; }
+}
+
+@media (max-width: 480px) {
+  .stat .num { font-size: 18vw; line-height: 18vw; }
+}

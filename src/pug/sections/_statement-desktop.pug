@@ -1,0 +1,12 @@
+//- Desktop statement, layered inside the pinned stage (js/modules/statement.js fades it)
+.section_statement.is-homepage
+  section.section_uc_statement
+    .padding-global
+      div
+        .statement-title
+          .vertical-spacer.is-large(aria-hidden="true")
+          p.text-size-xlarge.text-weight-medium= statement.title
+        .vertical-spacer.is-small(aria-hidden="true")
+        h2.heading_component.heading-style-h5.max-width-80
+          span.heading_text= statement.text
+        .vertical-spacer.is-large(aria-hidden="true")

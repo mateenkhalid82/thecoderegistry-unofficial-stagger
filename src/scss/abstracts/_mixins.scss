@@ -1,0 +1,24 @@
+@use 'sass:map';
+
+// Breakpoints match Webflow's: 991 tablet, 767 landscape, 479 portrait,
+// plus the custom 1024 / 1600 / 480 the stage code uses.
+$breakpoints: (
+  'xl': 1600px,
+  'lg': 1024px,
+  'md': 991px,
+  'sm': 767px,
+  'xs': 479px,
+  'xxs': 480px
+);
+
+@mixin below($bp) {
+  @media screen and (max-width: map.get($breakpoints, $bp)) {
+    @content;
+  }
+}
+
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}

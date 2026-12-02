@@ -1,0 +1,17 @@
+//- Tablet/phone statement (hidden on desktop). Fades in as it scrolls up; words scrub to full opacity.
+.section_statement.show-tablet.offset-margin-top
+  section.section_uc_statement
+    .padding-global
+      .uc_statement_wrap.container-large
+        .statement-outline
+          .vertical-spacer.is-large(aria-hidden="true")
+          .eyebrow-outline
+            .text-size-alt3= statement.eyebrow
+        .statement-title
+          .vertical-spacer.is-large(aria-hidden="true")
+          .text-size-xlarge.text-weight-medium= statement.title
+        .vertical-spacer.is-small(aria-hidden="true")
+        h2.heading_component.heading-style-h5.max-width-80
+          span.heading_text(data-scrub-words)= statement.text
+        .vertical-spacer.is-large(aria-hidden="true")
+  .vertical-spacer.is-large(aria-hidden="true")

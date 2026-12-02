@@ -1,0 +1,78 @@
+mixin dropdownLink(link)
+  a.navbar_dropdown-link(href=link.href data-nav-order=link.order)
+    if link.icon
+      .nav_icon
+        +icon(link.icon)
+    .content_group
+      .text-size-medium.text-weight-medium.text-color-primary= link.title
+      if link.text
+        .text-size-small.text-color-tertiary= link.text
+    .border
+      .plus_icon
+        +icon('plus')
+      .border_progress
+    .dropdown_bg
+
+mixin dropdown(label)
+  .navbar_menu-dropdown(data-dropdown)
+    button.nav-link.dropdown-toggle(type="button" aria-expanded="false")
+      span= label
+      .dropdown-chevron
+        +icon('chevron')
+      .nav-line
+    nav.navbar_dropdown-list
+      .filter_bg
+      block
+
+.nav_wrapper(data-nav-status="close")
+  header.nav
+    .padding-global
+      .container-large
+        .nav_inner
+          a.nav_brand(href=links.home aria-label="Logo, click to go to home page.")
+            .nav_logo(aria-hidden="true")
+              +icon('logo')
+
+          nav.nav_menu(data-nav-menu)
+            .nav_menu-inner
+              ul.nav_menu-ul
+                li.nav_menu-li
+                  a.nav-link(data-nav-link href=links.features)
+                    span Platform
+                    .nav-line
+                li.nav_menu-li.is-static
+                  +dropdown('Solutions')
+                    .dropdown_list-wrapper.is-smaller-gap
+                      each tag in nav.useCases.tags
+                        .dropdown_list_tag(class="is-" + tag.color data-nav-order=tag.order)
+                          .eyebrow-text.is-navbar= tag.label
+                      each link in nav.useCases.links
+                        +dropdownLink(link)
+                li.nav_menu-li
+                  a.nav-link(data-nav-link href=links.cases)
+                    span Case Studies
+                    .nav-line
+                li.nav_menu-li
+                  a.nav-link(data-nav-link href=links.pricing)
+                    span Pricing
+                    .nav-line
+                li.nav_menu-li.is-static
+                  +dropdown('Company')
+                    .dropdown_list-wrapper.is-smaller-gap.is-company
+                      each link in nav.company
+                        +dropdownLink(link)
+              .nav_menu-bottom(data-nav-link)
+                +button('Log in', links.login, 'secondary')
+                +button('Get Started', links.start)
+
+          .nav_button-wrapper
+            a.nav-link(data-nav-link href=links.login target="_blank")
+              span Log in
+                .nav-line
+            +button('Get Started', links.start)
+
+          button.nav_button(type="button" aria-label="Menu button, click to open menu" data-nav-button="toggle")
+            .nav_button_wrap
+              .nav_button_line
+              .nav_button_line.is-opacity
+              .nav_button_line

@@ -1,0 +1,65 @@
+//- Why Prime. Desktop: sticky text column beside a tall image; scroll opens one item at a time
+//- (js/modules/why.js). Tablet/phone: click accordion with its own copy (as on live).
+-
+  const srcset = (img) => [...img.widths.map((w) => `${cdn}${img.src}-p-${w}.${img.ext} ${w}w`), `${cdn}${img.src}.${img.ext} ${img.full}w`].join(', ')
+  const imgSizes = (img) => `(max-width: ${img.full}px) 100vw, ${img.full}px`
+
+mixin whyImage(img, cls)
+  img.why_image(class=cls src=`${cdn}${img.src}.${img.ext}` srcset=srcset(img) sizes=imgSizes(img) loading="lazy" alt=img.alt)
+
+mixin whyTop(i, title)
+  .why_content-number
+    .text-size-large ( #{i + 1} )
+  .why_content-heading
+    .text-size-large= title
+
+section.section_why
+  .padding-global
+    .container-large
+      .vertical-spacer.is-xlarge(aria-hidden="true")
+      .why_comp
+        .why_heading-wrap
+          h2= why.heading
+        .vertical-spacer.is-small(aria-hidden="true")
+
+        //- Desktop
+        .why_wrapper
+          .why_image-wrap
+            +whyImage(why.image)
+          .why_content-wrapper
+            each item, i in why.items
+              .why_content-wrap(data-why-scroll)
+                .why_content-top
+                  +whyTop(i, item.title)
+                .why_spacer
+                  .vertical-spacer.is-medium(aria-hidden="true")
+                .why_paragraph-wrap
+                  p= item.text
+          .horizontal-line.is-why-2
+          .horizontal-line.is-why-3
+          .horizontal-line.is-top
+
+        //- Tablet/phone
+        .why_tablet-wrapper
+          .why_tablet-content-wrapper
+            each item, i in why.mobileItems
+              .why_tablet-content-wrap(data-why-accordion class={'is-active': i === 0})
+                button.why_content-top(type="button" aria-expanded=String(i === 0))
+                  .why_content-inner
+                    +whyTop(i, item.title)
+                  .why_icon-wrap
+                    +icon('plus-cross')
+                    .why_icon-circle
+                .why_t-line.hide-tablet
+                .why_spacer
+                  .vertical-spacer.is-medium(aria-hidden="true")
+                .why_paragraph-wrap(style=i === 0 ? 'height:auto' : 'height:0px')
+                  p= item.text
+          .why_tablet-image-wrap
+            +whyImage(why.image, 'desktop')
+            +whyImage(why.mobileImage, 'mobile')
+            .why_image-overlay
+          .horizontal-line
+          .horizontal-line.is-why-2
+          .horizontal-line.is-why-3
+      .vertical-spacer.is-xlarge(aria-hidden="true")
