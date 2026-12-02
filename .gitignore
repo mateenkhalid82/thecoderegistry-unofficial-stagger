@@ -22,8 +22,3 @@ desktop.ini
 *.bak
 src/data/site.primesec.json
 prime-security-case-study.html
-
-# Third-party assets that must not be published:
-# Prime Security's 3D statue models, and trial fonts not licensed for distribution
-src/public/models/
-src/assets/fonts/
