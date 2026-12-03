@@ -3,7 +3,7 @@ import { tabPlaneVertex, tabPlaneFragment, lightFragment } from './shaders.js'
 
 // Act 2 (desktop): one camera-attached image plane per tab. Planes swap with a
 // rising seam: the old one erodes upward with a burning glow, the new one appears below.
-const CDN = 'https://cdn.prod.website-files.com/6a3e64ff64a92f2281e8e82a/'
+const CDN = '/media/'   // local copies in src/public/media
 const URLS = [
   '6a5f661950cc19d22212fd0f_aa12e68ac0cab56f317098da0caee08b_01-tab.webp',
   '6a5f66185c7ffd1ddc5e3077_5cc17d013b9a43ebbf81b8ad51b003e4_02-tab.webp',

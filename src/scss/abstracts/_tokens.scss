@@ -1,7 +1,7 @@
 // Design tokens, values taken from the live site's Webflow variables.
 @use 'sass:map';
 
-$cdn: 'https://cdn.prod.website-files.com/6a3e64ff64a92f2281e8e82a/';
+$cdn: '/media/';   // all media is served from src/public/media (nothing loads from other servers)
 
 $colors: (
   // The Code Registry light theme: paper #F4F2EF ground, ink #040035 text, purple #5338FA accent.

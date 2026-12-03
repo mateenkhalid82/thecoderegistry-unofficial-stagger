@@ -40,7 +40,7 @@ section.section_cta-2
                       else
                         img.footer_badge(src=cdn + b.file loading="lazy" alt=b.alt)
                   if footer.marketplace
-                    a.footer_certificate-text(href=footer.marketplace.href target="_blank" rel="noopener")
+                    a.footer_certificate-text(href=footer.marketplace.href)
                       if footer.marketplace.text
                         span.footer_badge-copy
                           each line in footer.marketplace.text

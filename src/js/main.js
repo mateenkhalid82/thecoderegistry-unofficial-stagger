@@ -18,6 +18,8 @@ import { World } from './webgl/world.js'
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
 
 initNav()
+// Links are placeholders (href="#"): stop them jumping the page to the top
+document.addEventListener('click', (e) => e.target.closest('a[href="#"]') && e.preventDefault())
 document.fonts.ready.then(() => {
   initButtons()
   document.querySelector('.page-wrapper').classList.add('is-ready')
