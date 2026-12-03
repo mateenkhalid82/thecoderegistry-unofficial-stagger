@@ -14,5 +14,19 @@ html(lang="en")
     script document.documentElement.classList.add('js')
     script(type="module" src="/js/main.js")
   body
+    //- Recolour filter for photos with gold paint/props: only yellow pixels (strong red+green over blue)
+    //- turn brand purple; near-neutral marble is untouched. Used by .why_image and the phone tab images.
+    svg(width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false")
+      filter#gold-to-lilac(color-interpolation-filters="sRGB")
+        //- mask: alpha = 4 * (R + G - 2B) - 1.2, so gold -> 1, beige marble -> 0
+        feColorMatrix(in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4 4 -8 0 -1.2" result="mask")
+        //- brand purple scaled by the paint's brightness: the same formula as the 3D tab props
+        //- (js/webgl/shaders.js: vec3(.33,.22,.98) * (.3 + .95 * max(r,g)), with max(r,g) ~ (R+G)/2)
+        feColorMatrix(in="SourceGraphic" type="matrix" values=".157 .157 0 0 .099  .1045 .1045 0 0 .066  .4655 .4655 0 0 .294  0 0 0 1 0" result="lilac")
+        feComposite(in="lilac" in2="mask" operator="in" result="paint")
+        feComposite(in="paint" in2="SourceGraphic" operator="atop" result="tinted")
+        feMerge
+          feMergeNode(in="SourceGraphic")
+          feMergeNode(in="tinted")
     .page-wrapper
       block content

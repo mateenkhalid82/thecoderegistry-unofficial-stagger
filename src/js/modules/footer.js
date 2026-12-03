@@ -5,8 +5,9 @@ import { clamp } from '../utils/math.js'
 // Live uses Webflow IX3 for this; these timings were measured on the live site:
 //  - scrubbed: big logo slides down, grid drifts down
 //  - triggered: each step plays forward when f passes `at`, and reverses when scrolling back above it
-// Mirrors --c-accent / --c-black / --c-n900 (The Code Registry palette)
-const ACCENT = '#5338fa', DARK = '#040035', LOGO = '#15123f'
+// Mirrors --c-accent / --c-ink / --c-paper: the CTA band and footer are both brand purple;
+// the big wordmark starts ink and turns paper as the footer settles
+const ACCENT = '#5338fa', DARK = '#5338fa', LOGO = '#040035', LOGO_END = '#f4f2ef'
 
 const CONFIG = {
   desktop: {
@@ -15,7 +16,7 @@ const CONFIG = {
       { at: .17, tweens: [[el.content, { opacity: 0, duration: .3 }], [el.logo, { opacity: 1, duration: .3 }]] },
       { at: .2, tweens: [[el.image, { x: -240, duration: 1.5, ease: 'power2.in' }]] },
       { at: .38, tweens: [[el.grid, { opacity: 0, duration: .4 }]] },
-      { at: .4, tweens: [[el.section, { backgroundColor: DARK, duration: 1, ease: 'none' }], [el.logos, { color: '#fff', duration: 1, ease: 'none' }]] },
+      { at: .4, tweens: [[el.section, { backgroundColor: DARK, duration: 1, ease: 'none' }], [el.logos, { color: LOGO_END, duration: 1, ease: 'none' }]] },
       { at: .48, tweens: [[el.reveal, { opacity: 1, duration: .6, ease: 'none', stagger: .25 }]] },
       { at: .62, tweens: [[el.above, { opacity: 1, duration: 2, ease: 'none' }]] }
     ]
@@ -26,7 +27,7 @@ const CONFIG = {
     steps: (el) => [
       { at: .24, tweens: [[el.content, { opacity: 0, duration: .4 }], [el.logos, { opacity: 1, duration: .4 }]] },
       { at: .55, tweens: [[el.grid, { opacity: 0, duration: .5 }]] },
-      { at: .58, tweens: [[el.section, { backgroundColor: DARK, duration: .75, ease: 'none' }], [el.logos, { color: '#fff', duration: .75, ease: 'none' }]] },
+      { at: .58, tweens: [[el.section, { backgroundColor: DARK, duration: .75, ease: 'none' }], [el.logos, { color: LOGO_END, duration: .75, ease: 'none' }]] },
       { at: .74, tweens: [[el.reveal, { opacity: 1, duration: .8, ease: 'none', stagger: .25 }]] }
     ]
   }
@@ -63,9 +64,19 @@ export function initFooter() {
     })
   }
 
+  // Layout is measured once (load/resize), never inside the scroll handler: reading layout
+  // there after other handlers wrote styles forced a reflow every frame (scroll jank)
+  let stickyTop = 0, range = 1, lastF = -1
+  const measure = () => {
+    stickyTop = el.sticky.getBoundingClientRect().top + scrollY
+    range = Math.max(1, el.sticky.offsetHeight - innerHeight)
+    lastF = -1
+  }
+
   const update = () => {
-    const range = el.sticky.offsetHeight - innerHeight
-    const f = clamp(-el.sticky.getBoundingClientRect().top / range, 0, 1)
+    const f = clamp((scrollY - stickyTop) / range, 0, 1)
+    if (f === lastF) return
+    lastF = f
 
     // scrubbed (live: ScrollTrigger scrub from "top top" to "bottom bottom")
     gsap.set(el.logos, { y: f * (parseFloat(cfg.logoY) / 100) * innerHeight })
@@ -79,7 +90,11 @@ export function initFooter() {
   }
 
   build()
+  measure()
   update()
   addEventListener('scroll', update, { passive: true })
-  matchMedia('(min-width: 992px)').addEventListener('change', () => (build(), update()))
+  addEventListener('resize', () => (measure(), update()))
+  addEventListener('load', () => (measure(), update()))
+  new ResizeObserver(() => (measure(), update())).observe(document.body)   // accordions etc. move the footer
+  matchMedia('(min-width: 992px)').addEventListener('change', () => (build(), measure(), update()))
 }

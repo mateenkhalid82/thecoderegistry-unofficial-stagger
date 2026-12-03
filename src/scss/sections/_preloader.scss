@@ -3,9 +3,9 @@
 
 // Preloader colours: change them here (or override these variables anywhere) to recolour it
 .preloader {
-  --preloader-bg: var(--c-black);
-  --preloader-text: var(--c-n100);
-  --preloader-track: rgb(245 245 240 / .14);
+  --preloader-bg: var(--c-accent);   // brand-purple curtain lifting off the paper page
+  --preloader-text: var(--c-paper);
+  --preloader-track: rgb(244 242 239 / .16);
   --preloader-grid-opacity: .5;
 
   position: fixed;

@@ -7,8 +7,13 @@ export function initNav() {
   const isOpen = () => dropdowns.some((d) => d.classList.contains('is-open'))
 
   // Glass bar after 1% of the page is scrolled; dropped while a dropdown is open (live behaviour)
+  let max = 0   // page scroll range, measured on load/resize (not per scroll frame)
+  const measure = () => (max = document.documentElement.scrollHeight - innerHeight)
+  addEventListener('resize', measure)
+  addEventListener('load', measure)
+  new ResizeObserver(measure).observe(document.body)
+  measure()
   const checkScroll = () => {
-    const max = document.documentElement.scrollHeight - innerHeight
     inner.classList.toggle('is-scroll', max > 0 && scrollY / max > 0.01 && !isOpen())
   }
   addEventListener('scroll', checkScroll, { passive: true })

@@ -113,13 +113,15 @@ export class World {
   }
 
   initLights() {
-    const key = new THREE.DirectionalLight(0xffb55e, 1.2)
+    // Gallery lighting for a paper page: warm-white key, a faint brand-purple rim on the
+    // shadow side, neutral fill (the original orange key read as off-brand on light paper)
+    const key = new THREE.DirectionalLight(0xfff0e0, 1.25)
     key.position.set(2.5, 4, 3)
-    const rim = new THREE.DirectionalLight(0xdfe8ff, .4)
+    const rim = new THREE.DirectionalLight(0x9d8cff, .7)
     rim.position.set(-3, 2, -2)
-    const fill = new THREE.DirectionalLight(0xffc888, .3)
+    const fill = new THREE.DirectionalLight(0xf4f2ef, .35)
     fill.position.set(-1, -1, 2)
-    this.scene.add(key, rim, fill, new THREE.AmbientLight(0xffd6a0, .2))
+    this.scene.add(key, rim, fill, new THREE.AmbientLight(0xf4f2ef, .22))
   }
 
   load() {
@@ -324,7 +326,7 @@ export class World {
       const motion = this.reduceMotion ? 0 : 1
       this.mx += (this.mtx - this.mx) * .03
       this.my += (this.mty - this.my) * .03
-      if (tabsOn) this.tabs.group.position.set(this.mx * .1 * motion, this.my * -.06 * motion, 0)
+      if (tabsOn && this.tabs) this.tabs.group.position.set(this.mx * .1 * motion, this.my * -.06 * motion, 0)
       this.spinGroup.rotation.y = .003 + keyframe(SPIN, p) + this.mx * .15 * motion
 
       const bob = this.reduceMotion ? 0 : Math.sin(time * .8) * .012

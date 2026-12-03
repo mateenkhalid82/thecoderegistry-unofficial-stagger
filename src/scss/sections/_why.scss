@@ -34,7 +34,7 @@ $ease: cubic-bezier(.65, 0, .35, 1);
   aspect-ratio: 603 / 1655;
 }
 
-.why_image { width: 100%; height: 100%; }
+.why_image { width: 100%; height: 100%; filter: url(#gold-to-lilac); }   // gold graffiti -> light purple, marble untouched (filter in layouts/base.pug)
 
 // text column sticks while the tall image scrolls past
 .why_content-wrapper {
@@ -73,8 +73,8 @@ $ease: cubic-bezier(.65, 0, .35, 1);
 .why_image-overlay { display: none; }
 
 [data-why-accordion] {
-  .why_content-number { color: #343434; transition: color .5s $ease; }
-  .why_content-heading { color: #343434; transition: color .5s $ease .05s; }
+  .why_content-number { color: var(--c-n700); transition: color .5s $ease; }
+  .why_content-heading { color: var(--c-n700); transition: color .5s $ease .05s; }
   .why_icon-circle { opacity: 0; transition: opacity .45s $ease .1s; }
   .why_icon { transform: rotate(0deg); transition: transform .5s $ease .1s; }
   .why_paragraph-wrap { height: 0; overflow: hidden; transition: height .55s $ease; }
@@ -158,7 +158,7 @@ $ease: cubic-bezier(.65, 0, .35, 1);
     position: absolute;
     inset: 0;
     display: flex;
-    background-image: linear-gradient(0deg, var(--c-black) 1%, #16161600 29%);
+    background-image: linear-gradient(0deg, var(--c-black) 1%, rgb(244 242 239 / 0) 29%);
   }
 }
 

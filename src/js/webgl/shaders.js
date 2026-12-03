@@ -117,7 +117,7 @@ export const wireFragment = /* glsl */ `
     if (reveal <= 0.01) discard;
     vec3 a = smoothstep(vec3(0.0), fwidth(vBary) * 0.75, vBary);
     float line = 1.0 - min(min(a.x, a.y), a.z);
-    vec3 col = mix(vec3(0.016, 0.0, 0.208), vec3(0.55, 0.48, 1.0), line);    // ink #040035 fill, light purple grid lines
+    vec3 col = mix(vec3(0.957, 0.949, 0.937), vec3(0.33, 0.22, 0.98), line);    // paper #F4F2EF fill, purple grid lines
     gl_FragColor = vec4(col, mix(0.95, 1.0, line) * reveal);
   }
 `

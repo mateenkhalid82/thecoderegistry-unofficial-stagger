@@ -31,7 +31,7 @@
 
   &.is-scroll {
     border-color: var(--c-n800);
-    background-color: rgba(36, 36, 36, .5);
+    background-color: rgb(255 255 255 / .62);   // frosted paper pill
     backdrop-filter: blur(1.4375rem);
   }
 
@@ -81,7 +81,7 @@
   align-items: center;
   gap: .5rem;
   padding: .2rem 0;
-  color: var(--c-n100);
+  color: #161514;   // thecoderegistry.com nav link colour
   font-size: var(--text-small);
   text-decoration: none;
   transition: all .3s;
@@ -152,7 +152,7 @@
   width: 100vw;
   min-width: 200vw;
   border-bottom: 1px solid var(--c-n800);
-  background-color: rgb(4 0 53 / .9);   // --c-black at 90%
+  background-color: rgb(244 242 239 / .88);   // paper at 88%
   backdrop-filter: blur(.9375rem);
 }
 
@@ -174,9 +174,11 @@
   color: var(--c-text-alt);
   text-align: center;
 
-  &.is-yellow { background-color: var(--c-tag-yellow); }
-  &.is-red { background-color: var(--c-tag-red); grid-column: span 3; }
-  &.is-green { background-color: var(--c-tag-green); }
+  // Category bars in The Code Registry palette (class names kept from the original layout).
+  // Leaders and advisors each span their two links; partners spans one.
+  &.is-yellow { background-color: var(--c-accent); color: var(--c-on-accent); grid-column: span 2; }
+  &.is-red { background-color: var(--c-accent); color: var(--c-on-accent); grid-column: span 2; }
+  &.is-green { background-color: var(--c-stone); color: var(--c-ink); }
 }
 
 .eyebrow-text {
@@ -208,7 +210,7 @@
   flex-flow: column;
   justify-content: center;
   align-items: center;
-  color: inherit;
+  color: var(--c-accent);
   transition: all .2s ease;
 }
 
@@ -294,7 +296,7 @@
 
 // ---------- tablet & below: slide-down menu ----------
 @include below('md') {
-  .nav_button { position: relative; z-index: 999; display: block; color: #fff; }
+  .nav_button { position: relative; z-index: 999; display: block; color: var(--c-ink); }
   .nav_button_line.is-opacity { opacity: 0 !important; }
   .nav_button-wrapper { display: none; }
   .nav-line { display: none; }

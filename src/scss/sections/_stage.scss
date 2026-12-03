@@ -35,6 +35,7 @@
   pointer-events: none;
   user-select: none;
   will-change: transform;
+  opacity: .3;   // the grid's dark-grey strokes were tuned for a dark ground; faint ink rules on paper
 }
 
 #webgl {
@@ -42,6 +43,7 @@
   inset: 0;
   z-index: 5;
   display: block;
+  pointer-events: none;   // sits over the hero copy; pointer is tracked on window, so let hovers/clicks reach the buttons
   width: 100%;
   height: 100vh;
 }
@@ -147,7 +149,7 @@
   .hero-clip--l,
   .hero-clip--r { inset: auto; text-align: left; }
 
-  .line { color: #fff; white-space: normal; }
+  .line { color: var(--c-ink); white-space: normal; }
   .hero-copy { position: static; }
 
   #webgl {
@@ -202,7 +204,7 @@
   }
 
   .num {
-    color: #fff;
+    color: var(--c-ink);
     font-family: var(--font-sans);
     font-weight: 500;
     font-size: 160px;
@@ -215,7 +217,7 @@
 .stat__label {
   max-width: 13ch;
   margin-top: 10px;
-  color: #fff;
+  color: var(--c-ink);
   font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 400;
@@ -255,7 +257,7 @@
 
   .logo { opacity: .9; }
   .logo.max-width { max-width: 9rem; }
-  .logo--text { font-family: var(--font-mono); font-size: 1.125rem; letter-spacing: .04em; text-transform: uppercase; }
+  .logo--text { color: var(--c-n500); font-family: var(--font-mono); font-size: 1.125rem; letter-spacing: .08em; text-transform: uppercase; }   // quiet client wordmarks
 }
 
 // ---------- end text ("Before / In / After the code.") ----------
@@ -295,7 +297,7 @@
   position: absolute;
   top: 50%;
   left: 0;
-  color: #fff;
+  color: var(--c-ink);
   transform: translateY(-50%);
   clip-path: inset(0 100% 0 0);
   will-change: clip-path;
@@ -341,7 +343,8 @@
   .stat:nth-child(2) { top: calc(9vh + 80px + var(--extra-h) * .1); left: 1.4rem; }
   .stat:nth-child(3) { top: calc(9vh + 158px + var(--extra-h) * .2); left: 1.4rem; }
 
-  .logo-bar { top: calc(9vh + 284px + var(--extra-h) * .35); bottom: auto; height: auto; justify-content: flex-start; }
+  .logo-bar { top: calc(9vh + 344px + var(--extra-h) * .35);   // +60px: our hero copy is a line longer, keep the strip clear of the button
+  bottom: auto; height: auto; justify-content: flex-start; }
   .marquee__track { gap: 2rem; padding-left: 1.4rem; }
 
   .endtext { left: 1.4rem; }
@@ -352,3 +355,4 @@
 @media (max-width: 480px) {
   .stat .num { font-size: 18vw; line-height: 18vw; }
 }
+

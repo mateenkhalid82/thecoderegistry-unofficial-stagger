@@ -71,10 +71,10 @@
 
 // dark button for the purple CTA
 .button-066.is-tertiary {
-  color: var(--c-white);
+  color: var(--c-on-accent);
 
   .button-066__bg { border-color: var(--c-text-alt); background-color: var(--c-text-alt); }
-  &:hover { color: var(--c-white); }
+  &:hover { color: var(--c-on-accent); }
 }
 
 .cta-image_wrapper-2 {
@@ -129,10 +129,17 @@
 
 .video-transparent { width: 100%; }
 
+// js/modules/video-tint.js draws the video through a shader into a canvas beside it;
+// the source <video> stays in place (still decoding) but invisible
+.video-transparent-wrap { position: relative; }
+.video-transparent.is-tint-source { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.video-tinted { display: block; height: auto; }
+
 // ---------- footer ----------
 .footer_comp-2 {
   position: absolute;
   inset: 0;
+  color: var(--c-paper);   // footer sits on brand purple
   display: flex;
   flex-flow: column;
   justify-content: space-between;
@@ -185,7 +192,7 @@
 
   @include below('xs') {
     padding: .875rem 1rem;
-    border: 1px solid #ccc;
+    border: 1px solid rgb(244 242 239 / .2);   // paper rule on purple
     border-style: solid none none solid;
 
     &.is-right-border-1 { padding-top: 0; padding-left: 0; border-style: none; }
@@ -195,7 +202,7 @@
 .footer_group-title {
   flex: none;
   margin-bottom: 1rem;
-  color: #939393;
+  color: rgb(244 242 239 / .55);
   font-family: var(--font-mono);
   font-size: .75rem;
   letter-spacing: 1px;
@@ -218,9 +225,11 @@
   justify-content: flex-start;
   align-items: center;
   gap: .2rem;
+  color: var(--c-paper);   // links on the purple footer (the global link colour is ink)
   text-decoration: none;
 
   &:hover .nav-line { width: 100%; }
+  .nav-line { background-color: var(--c-paper); }   // purple underline would vanish on the purple footer
 }
 
 .text-size-regular { font-size: var(--text-regular); }
@@ -233,7 +242,7 @@
 }
 
 .footer_legal {
-  color: var(--c-n100);
+  color: var(--c-paper);
   font-family: var(--font-mono);
   text-transform: uppercase;
 }
@@ -248,6 +257,7 @@
   background: url('#{$cdn}6a58cbffd2a4e7bcf494e708_14a2612375822dc771ef8284ab991c23_footer-grid-bg.svg') no-repeat;
   background-size: cover;
   transform: translateX(-50%);
+  filter: hue-rotate(178deg) saturate(1.2);   // the drawing's yellow "+" markers -> light purple; grey lines unchanged
 
   @include below('xs') { max-height: 31.25rem; margin-top: 18.75rem; background-position: 50%; }
 }
@@ -261,9 +271,10 @@
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ece7dc 0%, #d6cfc1 55%, #b9b1a1 100%);
+  // paper/stone coins (palette), lettering in brand purple
+  background: radial-gradient(circle at 35% 30%, #fff 0%, var(--c-paper) 45%, var(--c-stone) 80%, var(--c-n700) 100%);
   box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .35), inset 0 0 0 5px rgba(0, 0, 0, .08), 0 2px 6px rgba(0, 0, 0, .4);
-  color: #a39a88;
+  color: rgb(83 56 250 / .7);
   font-family: var(--font-sans);
   font-size: .5rem;
   line-height: 1.1;
@@ -277,4 +288,4 @@
 }
 
 .footer_certificate-text:has(.footer_badge-copy) { width: auto; height: auto; margin-left: .75rem; text-decoration: none; }
-.footer_badge-copy { display: flex; flex-flow: column; color: var(--c-n100); font-size: .875rem; font-weight: 500; line-height: 1.25; }
+.footer_badge-copy { display: flex; flex-flow: column; color: var(--c-paper); font-size: .875rem; font-weight: 500; line-height: 1.25; }

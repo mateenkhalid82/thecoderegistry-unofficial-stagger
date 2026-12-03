@@ -261,25 +261,25 @@
   "why": {
     "heading": "Independent. Deterministic. Board-ready.",
     "image": {
-      "src": "6a427d511662656685c711f9_44fdd6f116cfd5db3fd1189e1b6acbff_column-graffiti",
-      "ext": "avif",
-      "widths": [
-        500,
-        800,
-        1080
-      ],
-      "full": 1220,
-      "alt": "Marble statue in classical robes spray-painting yellow graffiti saying Prime Corruption on a marble column."
-    },
-    "mobileImage": {
-      "src": "6a42e9a1462396f8763c9d31_9353eb9d300594b02fa2d49b8d20b676_column-graffiti-mobile",
+      "src": "/images/why-graffiti",
+      "local": true,
       "ext": "webp",
       "widths": [
         500,
         800
       ],
+      "full": 1220,
+      "alt": "Marble statue in classical robes with purple graffiti reading Know Your Code on a marble column."
+    },
+    "mobileImage": {
+      "src": "/images/why-graffiti-mobile",
+      "local": true,
+      "ext": "webp",
+      "widths": [
+        500
+      ],
       "full": 804,
-      "alt": "Marble statue with hood spray painting bright yellow graffiti on a fluted column."
+      "alt": "Hooded marble statue spray painting purple graffiti reading Know Your Code on a fluted column."
     },
     "items": [
       {

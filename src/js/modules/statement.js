@@ -53,20 +53,32 @@ export function initStatementMobile() {
     onSplit: (self) => {
       words = self.words
       total = .4 + .1 * (words.length - 1)
+      measure()
       render()
     }
   }))
 
+  // positions measured on load/resize/split only, so scrolling never forces a layout
+  let elTop = 0, headTop = 0, headH = 1
+  const measure = () => {
+    elTop = el.getBoundingClientRect().top + scrollY
+    const r = heading.getBoundingClientRect()
+    headTop = r.top + scrollY
+    headH = Math.max(1, r.height)
+  }
+
   const render = () => {
     const vh = innerHeight
-    const top = el.getBoundingClientRect().top
+    const top = elTop - scrollY
     el.style.opacity = clamp((.65 * vh - top) / (.3 * vh), 0, 1).toFixed(3)
 
-    const r = heading.getBoundingClientRect()
-    const p = clamp((vh / 2 - r.top) / r.height, 0, 1) * total
+    const p = clamp((vh / 2 - (headTop - scrollY)) / headH, 0, 1) * total
     words.forEach((w, i) => (w.style.opacity = (.3 + .7 * clamp((p - i * .1) / .4, 0, 1)).toFixed(3)))
   }
   addEventListener('scroll', render, { passive: true })
-  addEventListener('resize', render)
+  addEventListener('resize', () => (measure(), render()))
+  addEventListener('load', () => (measure(), render()))
+  new ResizeObserver(() => (measure(), render())).observe(document.body)
+  measure()
   render()
 }

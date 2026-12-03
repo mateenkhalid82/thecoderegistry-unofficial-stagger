@@ -181,7 +181,7 @@ $card-h: 28rem;
   inset: 0;
   z-index: -1;
   height: 100%;
-  background-color: var(--c-accent);
+  background: var(--c-accent);
   transform-origin: 50% 0;
 }
 
@@ -240,7 +240,7 @@ $card-h: 28rem;
   width: 5.5rem;
   border: 1px solid var(--c-n700);
   border-radius: 50rem;
-  background-color: rgb(4 0 53 / .01);
+  background-color: rgb(244 242 239 / .01);
   backdrop-filter: blur(20px);
   color: var(--c-white);
   pointer-events: auto;

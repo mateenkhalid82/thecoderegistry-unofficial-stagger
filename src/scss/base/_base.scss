@@ -48,7 +48,7 @@ ul { list-style: none; }
 
 ::selection { background-color: var(--c-accent); color: var(--c-on-accent); }
 
-*[tabindex]:focus-visible { outline: .125rem solid #4d65ff; outline-offset: .125rem; }
+*[tabindex]:focus-visible { outline: .125rem solid var(--c-accent); outline-offset: .125rem; }
 
 // Layout helpers kept from the live class names
 .page-wrapper { position: relative; }

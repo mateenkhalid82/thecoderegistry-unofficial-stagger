@@ -4,20 +4,27 @@
 $cdn: 'https://cdn.prod.website-files.com/6a3e64ff64a92f2281e8e82a/';
 
 $colors: (
-  // The Code Registry palette: ink #040035, purple #5338FA, paper #F4F2EF (greys tinted to the ink)
-  'black': #040035,
+  // The Code Registry light theme: paper #F4F2EF ground, ink #040035 text, purple #5338FA accent.
+  // Names ncome from the original dark layout and now mean a ROLE, not a hue:
+  //   black = page ground, n100/white = primary/strong text, n800/n700 = rules, n600/n500/light-grey = muted text
+  'black': #f4f2ef,
   'accent': #5338fa,
-  'accent-light': #8c7bff,   // purple lifted for text/lines on the dark ink background
+  'accent-light': #5338fa,   // links, hovers and thin lines: the exact brand purple (5.7:1 on paper)
   'on-accent': #fff,
-  'white': #fff,
-  'n100': #f4f2ef,
-  'n500': #8d8ba8,
-  'n600': #5d5a82,
-  'n700': #3b3866,
-  'n800': #26234f,
-  'n900': #15123f,
-  'light-grey': #b9b7cc,
+  'white': #040035,
+  'n100': #040035,
+  'n500': #6a6788,
+  'n600': #8d8ba8,
+  'n700': #cbc8c1,   // warm stone rules, as thecoderegistry.com (not lavender)
+  'n800': #e0dedb,
+  'n900': #ffffff,
+  'light-grey': #4a4770,
   'text-alt': #040035,
+  'ink': #040035,
+  'paper': #f4f2ef,
+  // Deep blocks (preloader, footer, testimonial cards) use the brand purple (--c-accent)
+  'stone': #e0dedb,
+  'signal': #47e872,
   'tag-yellow': #ffbe0b,
   'tag-red': #ff704c,
   'tag-green': #00d69f

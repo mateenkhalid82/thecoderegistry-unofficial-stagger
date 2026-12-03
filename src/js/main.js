@@ -12,6 +12,7 @@ import { initAccordion } from './modules/accordion.js'
 import { initTestimonials } from './modules/testimonials.js'
 import { initWhy } from './modules/why.js'
 import { initFooter } from './modules/footer.js'
+import { tintVideo } from './modules/video-tint.js'
 import { World } from './webgl/world.js'
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -27,10 +28,12 @@ initAccordion()
 initAccordion({ selector: '[data-why-accordion]', prefix: 'why', scrollOffset: null })
 initWhy()
 initFooter()
+tintVideo(document.querySelector('.video-transparent'))   // gold laptop light -> light purple
 initTestimonials()
 
 // Smooth scroll, locked until the preloader leaves (live: Lenis lerp .15)
-const lenis = new Lenis({ lerp: .15 })
+// Butter glide: each frame closes 9% of the gap to the target (was .15); wheel only, touch stays native
+const lenis = new Lenis({ lerp: .09, smoothWheel: true, wheelMultiplier: .9, syncTouch: false })
 gsap.ticker.add((t) => lenis.raf(t * 1000))
 gsap.ticker.lagSmoothing(33, 16)   // while booting, any frame over 33ms counts as 16ms so tweens never jump
 lenis.stop()

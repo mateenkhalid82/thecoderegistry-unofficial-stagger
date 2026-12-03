@@ -31,7 +31,7 @@
   }
 
   &:focus-visible::after {
-    box-shadow: 0 0 0 .125em var(--c-accent-light);
+    box-shadow: 0 0 0 .125em var(--c-accent);
     scale: var(--hover-scale);
   }
 
@@ -66,7 +66,7 @@
   height: 100%;
   border: 1px solid var(--c-accent);
   border-radius: 5rem;
-  background-color: var(--c-accent);
+  background-color: var(--c-accent);   // thecoderegistry.com button: #5338FA, white label, same on hover
   transition: scale .45s $ease-hover, transform .15s $ease-click, background-color .25s;
 }
 

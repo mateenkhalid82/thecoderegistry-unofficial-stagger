@@ -1,11 +1,13 @@
 //- Why Prime. Desktop: sticky text column beside a tall image; scroll opens one item at a time
 //- (js/modules/why.js). Tablet/phone: click accordion with its own copy (as on live).
 -
-  const srcset = (img) => [...img.widths.map((w) => `${cdn}${img.src}-p-${w}.${img.ext} ${w}w`), `${cdn}${img.src}.${img.ext} ${img.full}w`].join(', ')
+  // local: images that live in src/public (the repainted Know Your Code graffiti), not on the CDN
+  const base = (img) => (img.local ? '' : cdn) + img.src
+  const srcset = (img) => [...img.widths.map((w) => `${base(img)}-p-${w}.${img.ext} ${w}w`), `${base(img)}.${img.ext} ${img.full}w`].join(', ')
   const imgSizes = (img) => `(max-width: ${img.full}px) 100vw, ${img.full}px`
 
 mixin whyImage(img, cls)
-  img.why_image(class=cls src=`${cdn}${img.src}.${img.ext}` srcset=srcset(img) sizes=imgSizes(img) loading="lazy" alt=img.alt)
+  img.why_image(class=cls src=`${base(img)}.${img.ext}` srcset=srcset(img) sizes=imgSizes(img) loading="lazy" alt=img.alt)
 
 mixin whyTop(i, title)
   .why_content-number
